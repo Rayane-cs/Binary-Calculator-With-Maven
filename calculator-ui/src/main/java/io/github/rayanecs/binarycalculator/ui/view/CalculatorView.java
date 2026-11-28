@@ -21,7 +21,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -38,12 +37,19 @@ public final class CalculatorView extends BorderPane {
     private final CalculatorViewModel calculator;
     private final SettingsViewModel settings;
     private final Runnable computeAction;
+    private final Runnable openSettingsAction;
+    private Button firstInputBit;
 
     /** Creates the main view and binds its display to calculator and settings state. */
-    public CalculatorView(CalculatorViewModel calculator, SettingsViewModel settings, Runnable computeAction) {
+    public CalculatorView(
+            CalculatorViewModel calculator,
+            SettingsViewModel settings,
+            Runnable computeAction,
+            Runnable openSettingsAction) {
         this.calculator = Objects.requireNonNull(calculator, "calculator");
         this.settings = Objects.requireNonNull(settings, "settings");
         this.computeAction = Objects.requireNonNull(computeAction, "computeAction");
+        this.openSettingsAction = Objects.requireNonNull(openSettingsAction, "openSettingsAction");
         getStyleClass().add("calculator-root");
         setPadding(new Insets(28, 40, 24, 40));
         setTop(createHeader());
@@ -55,19 +61,6 @@ public final class CalculatorView extends BorderPane {
         setCenter(content);
         setBottom(createActions());
         bindTheme();
-        setOnKeyPressed(event -> {
-            KeyCode key = event.getCode();
-            if (key == KeyCode.ENTER) {
-                computeAction.run();
-                event.consume();
-            } else if (key == KeyCode.DIGIT0 || key == KeyCode.NUMPAD0) {
-                calculator.pressKey("0");
-                event.consume();
-            } else if (key == KeyCode.DIGIT1 || key == KeyCode.NUMPAD1) {
-                calculator.pressKey("1");
-                event.consume();
-            }
-        });
     }
 
     /** Loads the two CSS layers used by the selected theme. */
@@ -89,30 +82,24 @@ public final class CalculatorView extends BorderPane {
         HBox brand = new HBox(14, mark, identity);
         brand.setAlignment(Pos.CENTER_LEFT);
 
-        Button modeButton = new Button();
-        modeButton.getStyleClass().add("quiet-button");
-        modeButton.textProperty().bind(Bindings.createStringBinding(
-                () -> settings.mode() == Mode.SIGNED ? "SIGNED  ·  2's COMPLEMENT" : "UNSIGNED  ·  0–65535",
-                calculator.modeProperty()));
-        modeButton.setOnAction(event -> settings.toggleMode());
+        Button settingsButton = new Button("⚙  Settings");
+        settingsButton.getStyleClass().add("icon-button");
+        settingsButton.setAccessibleText("Open calculator settings");
+        settingsButton.setOnAction(event -> openSettingsAction.run());
 
-        Button themeButton = new Button();
-        themeButton.getStyleClass().add("icon-button");
-        themeButton.textProperty().bind(Bindings.createStringBinding(
-                () -> settings.theme() == Theme.LIGHT ? "◐  Theme" : "◑  Theme",
-                settings.themeProperty()));
-        themeButton.setOnAction(event -> settings.toggleTheme());
-
-        Button soundButton = new Button();
-        soundButton.getStyleClass().add("icon-button");
-        soundButton.textProperty().bind(Bindings.createStringBinding(
-                () -> settings.soundEnabled() ? "♫  Sound" : "♪  Muted",
-                settings.soundEnabledProperty()));
-        soundButton.setOnAction(event -> settings.toggleSound());
+        Label preferences = new Label();
+        preferences.getStyleClass().add("settings-summary");
+        preferences.textProperty().bind(Bindings.createStringBinding(
+                () -> (calculator.modeProperty().get() == Mode.SIGNED ? "SIGNED" : "UNSIGNED")
+                        + (settings.soundEnabledProperty().get() ? "  ·  SOUND ON" : "  ·  MUTED"),
+                calculator.modeProperty(), settings.soundEnabledProperty()));
+        preferences.accessibleTextProperty().bind(Bindings.createStringBinding(
+                () -> "Current preferences: " + preferences.getText(),
+                preferences.textProperty()));
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
-        HBox controls = new HBox(10, modeButton, themeButton, soundButton);
+        HBox controls = new HBox(10, preferences, settingsButton);
         controls.setAlignment(Pos.CENTER_RIGHT);
         HBox header = new HBox(18, brand, spacer, controls);
         header.setAlignment(Pos.CENTER_LEFT);
@@ -131,7 +118,7 @@ public final class CalculatorView extends BorderPane {
         HBox operationCard = createOperationCard();
         HBox.setHgrow(operationCard, Priority.ALWAYS);
 
-        Label hint = new Label("BITS ARE NUMBERED FROM 15 (MOST SIGNIFICANT) TO 0 (LEAST SIGNIFICANT)");
+        Label hint = new Label("BITS 15 TO 0  ·  TAB TO FOCUS  ·  0/1 SET A BIT  ·  ENTER COMPUTES");
         hint.getStyleClass().add("footnote");
 
         Label error = new Label();
@@ -213,7 +200,19 @@ public final class CalculatorView extends BorderPane {
             bitValue.addListener((observable, previous, current) ->
                     cell.pseudoClassStateChanged(SELECTED, "1".equals(current)));
             cell.setAccessibleText(operand + " bit " + bit);
+            cell.setAccessibleHelp("Press 0 or 1 to set this focused bit.");
+            cell.setFocusTraversable(true);
+            cell.focusedProperty().addListener((observable, previous, focused) -> {
+                if (focused) {
+                    calculator.focusBit(operand, bit);
+                } else {
+                    calculator.clearFocusedBit();
+                }
+            });
             cell.setOnAction(event -> calculator.clickBit(operand, bit));
+            if (operand == Operand.A && bit == BitWord.WIDTH - 1) {
+                firstInputBit = cell;
+            }
             cell.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(cell, Priority.ALWAYS);
             return cell;
@@ -284,12 +283,16 @@ public final class CalculatorView extends BorderPane {
         for (String flag : List.of("C", "V", "Z", "N")) {
             Label name = new Label(flag);
             name.getStyleClass().add("flag-name");
+            name.setAccessibleText(flag + " flag: " + flagMeaning(flag));
             Label value = new Label("—");
             value.getStyleClass().add("flag-value");
             value.textProperty().bind(Bindings.createStringBinding(
-                    () -> flagText(calculator.flags(), flag, calculator.mode()),
+                    () -> flagText(calculator.flagsProperty().get(), flag, calculator.modeProperty().get()),
                     calculator.flagsProperty(),
                     calculator.modeProperty()));
+            value.accessibleTextProperty().bind(Bindings.createStringBinding(
+                    () -> name.getAccessibleText() + " " + value.getText(),
+                    value.textProperty()));
             VBox chip = new VBox(3, name, value);
             chip.getStyleClass().add("flag-chip");
             chip.setAlignment(Pos.CENTER);
@@ -312,6 +315,8 @@ public final class CalculatorView extends BorderPane {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         Button compute = new Button("Compute   ↵");
         compute.getStyleClass().add("primary-button");
+        compute.setAccessibleText("Compute the selected binary operation. Press Enter.");
+        compute.setDefaultButton(true);
         compute.setOnAction(event -> computeAction.run());
 
         HBox actions = new HBox(12, clear, copy, spacer, compute);
@@ -351,7 +356,7 @@ public final class CalculatorView extends BorderPane {
 
     private StringBinding operatorSymbolProperty() {
         return Bindings.createStringBinding(
-                () -> operatorSymbol(calculator.operator()), calculator.operatorProperty());
+                () -> operatorSymbol(calculator.operatorProperty().get()), calculator.operatorProperty());
     }
 
     private void bindTheme() {
@@ -360,6 +365,13 @@ public final class CalculatorView extends BorderPane {
                 applyTheme(getScene());
             }
         });
+    }
+
+    /** Focuses the first operand cell in the keyboard traversal order. */
+    public void focusFirstInputBit() {
+        if (firstInputBit != null) {
+            firstInputBit.requestFocus();
+        }
     }
 
     private static String operatorSymbol(String operator) {
@@ -392,6 +404,15 @@ public final class CalculatorView extends BorderPane {
             default -> flags.negative();
         };
         return value ? "1" : "0";
+    }
+
+    private static String flagMeaning(String flag) {
+        return switch (flag) {
+            case "C" -> "carry, or no borrow after subtraction";
+            case "V" -> "overflow";
+            case "Z" -> "zero result";
+            default -> "negative result";
+        };
     }
 
     @FunctionalInterface

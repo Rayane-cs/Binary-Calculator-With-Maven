@@ -73,6 +73,16 @@
     -fx-background-color: -fx-app-hover;
 }
 
+.settings-summary {
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 10;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 9px;
+}
+
 .workspace {
     -fx-max-width: 1350;
 }
@@ -265,6 +275,72 @@
     -fx-text-fill: -fx-error-text;
     -fx-padding: 12 16 12 16;
     -fx-font-size: 12px;
+}
+
+.settings-content {
+    -fx-background-color: -fx-app-background;
+}
+
+.settings-title {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 21px;
+}
+
+.settings-description {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.settings-section-title {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 12px;
+}
+
+.settings-content .radio-button,
+.settings-content .check-box {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 12px;
+}
+
+.settings-content .combo-box-base {
+    -fx-background-color: -fx-app-surface;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.settings-content .combo-box .list-cell {
+    -fx-text-fill: -fx-app-text;
+    -fx-background-color: -fx-app-surface;
+}
+
+.settings-content .combo-box-popup .list-view {
+    -fx-background-color: -fx-app-surface;
+    -fx-border-color: -fx-app-border;
+}
+
+.settings-content .combo-box-popup .list-cell:hover,
+.settings-content .combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -fx-app-hover;
+}
+
+.settings-value {
+    -fx-min-width: 42;
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 12px;
+}
+
+.calculator-root .button:focused,
+.calculator-root .radio-button:focused,
+.calculator-root .check-box:focused,
+.calculator-root .combo-box:focused,
+.calculator-root .slider:focused {
+    -fx-border-color: -fx-app-accent;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
 }
 
 .action-bar {

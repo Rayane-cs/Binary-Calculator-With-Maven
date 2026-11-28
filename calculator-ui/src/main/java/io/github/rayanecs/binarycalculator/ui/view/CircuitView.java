@@ -22,6 +22,7 @@ import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.AccessibleRole;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
@@ -37,8 +38,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import javafx.scene.text.TextAlignment;
 import javafx.css.PseudoClass;
+import javafx.scene.text.TextAlignment;
 import javafx.util.Duration;
 
 /** Replays a gate trace as a scalable, labelled circuit schematic. */
@@ -51,13 +52,16 @@ public final class CircuitView extends BorderPane {
     private static final Color ACCENT = Color.web("#9297FF");
     private static final Color DIM = Color.web("#64748B");
     private static final PseudoClass LIT = PseudoClass.getPseudoClass("lit");
+    private static final PseudoClass CARRY_FLAG = PseudoClass.getPseudoClass("carry-flag");
     private static final PseudoClass OVERFLOW = PseudoClass.getPseudoClass("overflow");
 
     private final CalculatorViewModel calculator;
     private final PlaybackViewModel playback;
     private final SettingsViewModel settings;
     private final CalculatorSessionViewModel session;
+    private final Runnable openSettingsAction;
     private final Canvas canvas = new Canvas();
+    private final Button backButton = new Button("‹  Back to calculator");
     private final Timeline clock;
     private final Label phase = new Label();
     private final Label narration = new Label();
@@ -68,11 +72,13 @@ public final class CircuitView extends BorderPane {
             CalculatorViewModel calculator,
             PlaybackViewModel playback,
             SettingsViewModel settings,
-            CalculatorSessionViewModel session) {
+            CalculatorSessionViewModel session,
+            Runnable openSettingsAction) {
         this.calculator = Objects.requireNonNull(calculator, "calculator");
         this.playback = Objects.requireNonNull(playback, "playback");
         this.settings = Objects.requireNonNull(settings, "settings");
         this.session = Objects.requireNonNull(session, "session");
+        this.openSettingsAction = Objects.requireNonNull(openSettingsAction, "openSettingsAction");
         getStyleClass().add("circuit-root");
         setPadding(new Insets(26, 34, 22, 34));
         setTop(createHeader());
@@ -81,10 +87,10 @@ public final class CircuitView extends BorderPane {
 
         canvas.widthProperty().addListener(observable -> drawCircuit());
         canvas.heightProperty().addListener(observable -> drawCircuit());
-        playback.currentTickProperty().addListener(observable -> drawCircuit());
-        playback.traceProperty().addListener(observable -> drawCircuit());
-        calculator.operatorProperty().addListener(observable -> drawCircuit());
-        settings.themeProperty().addListener(observable -> {
+        playback.currentTickProperty().addListener((observable, previous, current) -> drawCircuit());
+        playback.traceProperty().addListener((observable, previous, current) -> drawCircuit());
+        calculator.operatorProperty().addListener((observable, previous, current) -> drawCircuit());
+        settings.themeProperty().addListener((observable, previous, current) -> {
             drawCircuit();
             if (getScene() != null) {
                 applyTheme(getScene());
@@ -104,6 +110,21 @@ public final class CircuitView extends BorderPane {
             clock.play();
         }
         drawCircuit();
+        canvas.setAccessibleRole(AccessibleRole.IMAGE_VIEW);
+        canvas.accessibleTextProperty().bind(Bindings.createStringBinding(
+                () -> "Circuit diagram for " + operationName(calculator.operatorProperty().get()) + ". Inputs A "
+                        + calculator.aBitsProperty().get() + ", B " + calculator.bBitsProperty().get() + ". Result "
+                        + Objects.requireNonNullElse(calculator.resultTextProperty().get(), "not available")
+                        + ". Flags C "
+                        + flagValue(calculator.flagsProperty().get(), "C", calculator.modeProperty().get()) + ", V "
+                        + flagValue(calculator.flagsProperty().get(), "V", calculator.modeProperty().get()) + ", Z "
+                        + flagValue(calculator.flagsProperty().get(), "Z", calculator.modeProperty().get()) + ", N "
+                        + flagValue(calculator.flagsProperty().get(), "N", calculator.modeProperty().get()) + ". Tick "
+                        + playback.currentTickProperty().get() + " of " + playback.finalTick() + ". "
+                        + playback.currentNarration().map(NarrationEntry::text).orElse("Trace ready."),
+                calculator.operatorProperty(), calculator.aBitsProperty(), calculator.bBitsProperty(),
+                calculator.resultTextProperty(), calculator.flagsProperty(), calculator.modeProperty(),
+                playback.currentTickProperty(), playback.traceProperty(), playback.currentNarrationProperty()));
     }
 
     /** Loads shared and circuit-specific stylesheets for the selected theme. */
@@ -115,10 +136,19 @@ public final class CircuitView extends BorderPane {
                         .toExternalForm());
     }
 
+    /** Focuses the return control when the circuit screen opens. */
+    public void focusReturnButton() {
+        backButton.requestFocus();
+    }
+
     private HBox createHeader() {
-        Button back = new Button("‹  Back to calculator");
-        back.getStyleClass().add("secondary-button");
-        back.setOnAction(event -> session.backToCalculator());
+        backButton.getStyleClass().add("secondary-button");
+        backButton.setAccessibleText("Back to calculator");
+        backButton.setOnAction(event -> session.backToCalculator());
+        Button settingsButton = new Button("⚙  Settings");
+        settingsButton.getStyleClass().add("icon-button");
+        settingsButton.setAccessibleText("Open calculator settings");
+        settingsButton.setOnAction(event -> openSettingsAction.run());
 
         Label title = new Label("Inside the computer");
         title.getStyleClass().add("app-title");
@@ -131,7 +161,7 @@ public final class CircuitView extends BorderPane {
         Label result = new Label();
         result.getStyleClass().add("circuit-result");
         result.textProperty().bind(Bindings.createStringBinding(
-                () -> Objects.requireNonNullElse(calculator.resultText(), "—"),
+                () -> Objects.requireNonNullElse(calculator.resultTextProperty().get(), "—"),
                 calculator.resultTextProperty()));
         VBox resultCard = new VBox(3, new Label("RESULT"), result);
         resultCard.getStyleClass().add("circuit-result-card");
@@ -140,7 +170,7 @@ public final class CircuitView extends BorderPane {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
         HBox flags = createFlags();
-        HBox header = new HBox(18, back, heading, spacer, resultCard, flags);
+        HBox header = new HBox(12, backButton, heading, spacer, settingsButton, resultCard, flags);
         header.setAlignment(Pos.CENTER_LEFT);
         header.getStyleClass().add("circuit-header");
         header.setPadding(new Insets(0, 0, 22, 0));
@@ -152,14 +182,24 @@ public final class CircuitView extends BorderPane {
         for (String name : List.of("C", "V", "Z", "N")) {
             Label value = new Label();
             value.getStyleClass().add("circuit-flag-value");
+            Label nameLabel = new Label(name);
+            nameLabel.setAccessibleText(switch (name) {
+                case "C" -> "Carry flag";
+                case "V" -> "Overflow flag";
+                case "Z" -> "Zero flag";
+                default -> "Negative flag";
+            });
             value.textProperty().addListener((observable, previous, current) -> {
                 value.pseudoClassStateChanged(LIT, "1".equals(current));
+                value.pseudoClassStateChanged(CARRY_FLAG, "C".equals(name));
                 value.pseudoClassStateChanged(OVERFLOW, "V".equals(name));
             });
             value.textProperty().bind(Bindings.createStringBinding(
-                    () -> flagValue(calculator.flags(), name, calculator.mode()),
+                    () -> flagValue(calculator.flagsProperty().get(), name, calculator.modeProperty().get()),
                     calculator.flagsProperty(), calculator.modeProperty()));
-            VBox flag = new VBox(3, new Label(name), value);
+            value.accessibleTextProperty().bind(Bindings.createStringBinding(
+                    () -> nameLabel.getAccessibleText() + " " + value.getText(), value.textProperty()));
+            VBox flag = new VBox(3, nameLabel, value);
             flag.getStyleClass().add("circuit-flag");
             flag.setAlignment(Pos.CENTER);
             flags.getChildren().add(flag);
@@ -187,7 +227,7 @@ public final class CircuitView extends BorderPane {
                 playback.currentNarrationProperty()));
         tickLabel.getStyleClass().add("tick-label");
         tickLabel.textProperty().bind(Bindings.createStringBinding(
-                () -> String.format(Locale.ROOT, "TICK %02d  /  %02d", playback.currentTick(), playback.finalTick()),
+                () -> String.format(Locale.ROOT, "TICK %02d  /  %02d", playback.currentTickProperty().get(), playback.finalTick()),
                 playback.currentTickProperty(), playback.traceProperty()));
 
         VBox legend = new VBox(9,
@@ -230,7 +270,10 @@ public final class CircuitView extends BorderPane {
         Button playPause = new Button();
         playPause.getStyleClass().add("playback-primary-button");
         playPause.textProperty().bind(Bindings.createStringBinding(
-                () -> playback.isPlaying() ? "Ⅱ  Pause" : "▶  Play",
+                () -> playback.playingProperty().get() ? "Ⅱ  Pause" : "▶  Play",
+                playback.playingProperty()));
+        playPause.accessibleTextProperty().bind(Bindings.createStringBinding(
+                () -> playback.playingProperty().get() ? "Pause playback" : "Play playback",
                 playback.playingProperty()));
         playPause.setOnAction(event -> {
             if (playback.isPlaying()) {
@@ -249,6 +292,8 @@ public final class CircuitView extends BorderPane {
         speed.setShowTickMarks(true);
         speed.setMajorTickUnit(1.0);
         speed.setBlockIncrement(0.25);
+        speed.setAccessibleText("Playback speed");
+        speed.setAccessibleHelp("Adjust playback between half speed and four times speed.");
         speed.getStyleClass().add("speed-slider");
         speed.valueProperty().addListener((observable, previous, current) ->
                 settings.setAnimationSpeed(current.doubleValue()));
@@ -261,7 +306,7 @@ public final class CircuitView extends BorderPane {
         Label speedValue = new Label();
         speedValue.getStyleClass().add("speed-value");
         speedValue.textProperty().bind(Bindings.createStringBinding(
-                () -> String.format(Locale.ROOT, "%.1f×", playback.speed()), playback.speedProperty()));
+                () -> String.format(Locale.ROOT, "%.1f×", playback.speedProperty().get()), playback.speedProperty()));
         VBox speedControl = new VBox(5, new Label("PLAYBACK SPEED"), new HBox(10, speed, speedValue));
         speedControl.getStyleClass().add("speed-control");
         HBox.setHgrow(speed, Priority.ALWAYS);
@@ -864,9 +909,9 @@ public final class CircuitView extends BorderPane {
         private static Palette forTheme(Theme theme) {
             return theme == Theme.DARK
                     ? new Palette(Color.web("#111A28"), Color.web("#202C3D"), Color.web("#3A4B64"),
-                            Color.web("#E8F0FC"), Color.web("#94A8C3"))
+                            Color.web("#E8F0FC"), Color.web("#A5B3C8"))
                     : new Palette(Color.web("#F7FAFE"), Color.web("#E9EFF7"), Color.web("#C9D5E5"),
-                            Color.web("#17243A"), Color.web("#70819A"));
+                            Color.web("#17243A"), Color.web("#596A83"));
         }
     }
 }

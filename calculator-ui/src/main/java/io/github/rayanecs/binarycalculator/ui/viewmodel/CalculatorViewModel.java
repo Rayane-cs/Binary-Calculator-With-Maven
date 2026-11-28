@@ -149,8 +149,21 @@ public final class CalculatorViewModel {
         int characterIndex = BitWord.WIDTH - 1 - bit;
         input.setCharAt(characterIndex, input.charAt(characterIndex) == '1' ? '0' : '1');
         setInputBits(operand, input.toString());
+        focusBit(operand, bit);
+    }
+
+    /** Marks an input bit as the target of the next binary key. */
+    public void focusBit(Operand operand, int bit) {
+        Objects.requireNonNull(operand, "operand");
+        checkBit(bit);
         focusedOperand = operand;
         focusedBit = bit;
+    }
+
+    /** Clears the keyboard target when focus leaves an input bit. */
+    public void clearFocusedBit() {
+        focusedOperand = null;
+        focusedBit = -1;
     }
 
     /** Selects a supported operator. */
@@ -310,8 +323,7 @@ public final class CalculatorViewModel {
         bBitsState.set(ZERO_INPUT);
         refreshInputProperties(Operand.A);
         refreshInputProperties(Operand.B);
-        focusedOperand = null;
-        focusedBit = -1;
+        clearFocusedBit();
         invalidateResult();
     }
 

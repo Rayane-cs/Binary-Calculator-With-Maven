@@ -10,7 +10,11 @@ models, with clipboard access behind an interface. The main view has 16 editable
 operand, grouped by four, with decimal equivalents, result and carry cells, flags, and light and
 dark themes. Compute opens a trace-driven circuit view with gate schematics, signal values,
 narration, flags, and playback controls for addition, subtraction, multiplication, division, and
-modulo.
+modulo. A settings dialog controls speed, signed or unsigned mode, theme, and sound. Gate, carry,
+result, and error cues are synthesized at runtime with Java Sound; no audio assets are bundled.
+Press Tab to focus an input bit, use 0 or 1 to set it, press Enter to compute, and Escape to return
+from the circuit view. Screen changes fade smoothly, and controls expose accessible names and
+keyboard focus states.
 
 ## Prerequisites
 

@@ -51,6 +51,11 @@
     -fx-effect: dropshadow(gaussian, -fx-fraction-text, 8, 0.55, 0, 0);
 }
 
+.circuit-flag-value:lit:carry-flag {
+    -fx-text-fill: -fx-carry-text;
+    -fx-effect: dropshadow(gaussian, -fx-carry-text, 8, 0.55, 0, 0);
+}
+
 .circuit-flag-value:lit:overflow {
     -fx-text-fill: -fx-error-text;
     -fx-effect: dropshadow(gaussian, -fx-error-text, 8, 0.55, 0, 0);

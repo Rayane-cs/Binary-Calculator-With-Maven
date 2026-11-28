@@ -43,6 +43,18 @@ public final class CalculatorSessionViewModel {
         calculator.trace().ifPresent(this::showCircuit);
     }
 
+    /** Routes calculator and circuit keyboard shortcuts to their view-model actions. */
+    public void handleKey(String key) {
+        Objects.requireNonNull(key, "key");
+        if ("Enter".equals(key) && screen() == Screen.CALCULATOR) {
+            compute();
+        } else if ("Escape".equals(key) && screen() == Screen.CIRCUIT) {
+            backToCalculator();
+        } else if (screen() == Screen.CALCULATOR) {
+            calculator.pressKey(key);
+        }
+    }
+
     /** Stops playback and returns to the editable calculator. */
     public void backToCalculator() {
         playback.pause();

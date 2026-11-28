@@ -117,7 +117,8 @@ public class SettingsSteps {
 
     @Then("sound feedback includes {string}")
     public void soundFeedbackIncludes(String cue) {
-        assertTrue(soundCues.contains(SoundCue.valueOf(cue)));
+        assertTrue(soundCues.contains(SoundCue.valueOf(cue)),
+                () -> "Observed sound cues at tick " + playback.currentTick() + ": " + soundCues);
     }
 
     @Then("sound feedback is empty")
