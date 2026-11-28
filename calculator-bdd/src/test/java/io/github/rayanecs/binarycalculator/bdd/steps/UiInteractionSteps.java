@@ -34,6 +34,11 @@ public class UiInteractionSteps {
         calculator.clickBit(Operand.valueOf(operand.toUpperCase(Locale.ROOT)), bit);
     }
 
+    @When("I focus bit {int} of {word}")
+    public void iFocusBitOfOperand(int bit, String operand) {
+        calculator.focusBit(Operand.valueOf(operand.toUpperCase(Locale.ROOT)), bit);
+    }
+
     @Then("the {word} input is {string}")
     public void theOperandInputIs(String operand, String expected) {
         assertEquals(expected, input(operand));

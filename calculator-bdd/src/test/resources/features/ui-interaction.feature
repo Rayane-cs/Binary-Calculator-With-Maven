@@ -22,6 +22,12 @@ Feature: Headless calculator interaction
     And I press calculator key "1"
     Then the A input is "0000000000001000"
 
+  Scenario: Focused bits accept binary keys from the keyboard
+    Given the calculator interaction model is initialized
+    When I focus bit 5 of A
+    And I press calculator key "1"
+    Then the A input is "0000000000100000"
+
   Scenario: Enter computes, Clear resets, and Copy uses the clipboard port
     Given the calculator interaction model is initialized
     And the interaction inputs are A "1010" and B "0101"

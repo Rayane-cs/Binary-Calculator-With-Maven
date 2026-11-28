@@ -64,3 +64,15 @@ Feature: Trace driven circuit visualization
     Then the active calculator screen is "CALCULATOR"
     And the circuit session error is "Division by zero."
     And no circuit trace is loaded
+
+  Scenario: Enter starts a circuit and Escape returns to the calculator
+    Given a circuit playback session is initialized
+    And the circuit session input A is "1"
+    And the circuit session input B is "1"
+    And the circuit session operator is "+"
+    When I press the session key "Enter"
+    Then the active calculator screen is "CIRCUIT"
+    And playback is playing at tick 0
+    When I press the session key "Escape"
+    Then the active calculator screen is "CALCULATOR"
+    And the circuit playback is paused

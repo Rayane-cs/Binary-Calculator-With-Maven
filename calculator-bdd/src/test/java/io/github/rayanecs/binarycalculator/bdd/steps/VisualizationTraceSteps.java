@@ -129,6 +129,11 @@ public class VisualizationTraceSteps {
         session.compute();
     }
 
+    @When("I press the session key {string}")
+    public void iPressTheSessionKey(String key) {
+        session.handleKey(key);
+    }
+
     @Then("the active calculator screen is {string}")
     public void theActiveCalculatorScreenIs(String expected) {
         assertEquals(CalculatorSessionViewModel.Screen.valueOf(expected), session.screen());
