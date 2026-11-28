@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1550" height="720" viewBox="0 0 1550 720">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="775.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">BDD workflow</text>
+<text x="775.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">One behavior per small commit: prove the scenario fails, then make it pass and refactor.</text>
+<rect x="50" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="125.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Feature</text>
+<text x="125.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Write English</text>
+<text x="125.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Gherkin</text>
+<polyline points="200,380.0 240,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="240,380.0 227.58207108109002,386.46490845758075 227.58207108109002,373.53509154241925" fill="#50627A"/>
+<rect x="240" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="315.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Steps</text>
+<text x="315.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Bind steps to</text>
+<text x="315.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">view-models / core</text>
+<polyline points="390,380.0 430,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="430,380.0 417.58207108109,386.46490845758075 417.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="430" y="315" width="150" height="130" rx="18" fill="#FFF0EC" stroke="#C86417" stroke-width="3"/>
+<text x="505.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">RED</text>
+<text x="505.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Run and observe</text>
+<text x="505.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">failure</text>
+<polyline points="580,380.0 620,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="620,380.0 607.58207108109,386.46490845758075 607.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="620" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="695.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">test:</text>
+<text x="695.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Commit the</text>
+<text x="695.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">failing scenario</text>
+<polyline points="770,380.0 810,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="810,380.0 797.58207108109,386.46490845758075 797.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="810" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="885.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Implement</text>
+<text x="885.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Add only the</text>
+<text x="885.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">required behavior</text>
+<polyline points="960,380.0 1000,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="1000,380.0 987.58207108109,386.46490845758075 987.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="1000" y="315" width="150" height="130" rx="18" fill="#E8F7EF" stroke="#138A8A" stroke-width="3"/>
+<text x="1075.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">GREEN</text>
+<text x="1075.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Run and observe</text>
+<text x="1075.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">passing result</text>
+<polyline points="1150,380.0 1190,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="1190,380.0 1177.58207108109,386.46490845758075 1177.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="1190" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="1265.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Refactor</text>
+<text x="1265.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Simplify without</text>
+<text x="1265.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">changing behavior</text>
+<polyline points="1340,380.0 1380,380.0" fill="none" stroke="#50627A" stroke-width="3"/>
+<polygon points="1380,380.0 1367.58207108109,386.46490845758075 1367.58207108109,373.53509154241925" fill="#50627A"/>
+<rect x="1380" y="315" width="150" height="130" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="1455.0" y="358.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">refactor:</text>
+<text x="1455.0" y="380.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Commit the</text>
+<text x="1455.0" y="401.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">cleanup</text>
+<polyline points="505.0,315 315.0,205 315.0,315" fill="none" stroke="#C86417" stroke-width="2" stroke-dasharray="8 7"/>
+<polygon points="315.0,315 308.53509154241925,302.58207108109 321.46490845758075,302.58207108109" fill="#C86417"/>
+<text x="315" y="190.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="14" font-weight="400">Fix scenario or steps</text>
+<polyline points="1075.0,315 885.0,235 885.0,315" fill="none" stroke="#138A8A" stroke-width="2" stroke-dasharray="8 7"/>
+<polygon points="885.0,315 878.5350915424192,302.58207108109 891.4649084575808,302.58207108109" fill="#138A8A"/>
+<text x="885" y="220.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="14" font-weight="400">Fix implementation</text>
+<text x="775" y="560.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="18" font-weight="400">Finish with mvnw.cmd clean verify before committing.</text>
+</svg>

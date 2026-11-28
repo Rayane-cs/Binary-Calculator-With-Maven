@@ -1,0 +1,13 @@
+flowchart LR
+    A[A] --> xor1[XOR]
+    B[B] --> xor1
+    xor1 -->|P = A XOR B| xor2[XOR]
+    Cin[Carry in] --> xor2
+    xor2 --> Sum[Sum = P XOR Carry in]
+    A --> and1[AND]
+    B --> and1
+    and1 -->|G = A AND B| or1[OR]
+    xor1 --> and2[AND]
+    Cin --> and2
+    and2 -->|H = P AND Carry in| or1
+    or1 --> Cout[Carry out = G OR H]

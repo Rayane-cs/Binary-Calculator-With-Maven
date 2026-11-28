@@ -1,0 +1,179 @@
+.circuit-root {
+    -fx-background-color: -fx-app-background;
+}
+
+.circuit-header {
+    -fx-border-color: transparent transparent -fx-app-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.circuit-result-card {
+    -fx-min-width: 104;
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 12;
+    -fx-padding: 9 14 9 14;
+}
+
+.circuit-result-card .label:first-child {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 8px;
+}
+
+.circuit-result {
+    -fx-text-fill: -fx-result-text;
+    -fx-font-size: 16px;
+}
+
+.circuit-flag {
+    -fx-min-width: 38;
+    -fx-pref-width: 38;
+    -fx-min-height: 48;
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 10;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 10;
+}
+
+.circuit-flag .label:first-child {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 8px;
+}
+
+.circuit-flag-value {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 13px;
+}
+
+.circuit-flag-value:lit {
+    -fx-text-fill: -fx-fraction-text;
+    -fx-effect: dropshadow(gaussian, -fx-fraction-text, 8, 0.55, 0, 0);
+}
+
+.circuit-flag-value:lit:carry-flag {
+    -fx-text-fill: -fx-carry-text;
+    -fx-effect: dropshadow(gaussian, -fx-carry-text, 8, 0.55, 0, 0);
+}
+
+.circuit-flag-value:lit:overflow {
+    -fx-text-fill: -fx-error-text;
+    -fx-effect: dropshadow(gaussian, -fx-error-text, 8, 0.55, 0, 0);
+}
+
+.circuit-canvas-card {
+    -fx-min-width: 590;
+    -fx-min-height: 420;
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, -fx-app-shadow, 18, 0.12, 0, 6);
+    -fx-padding: 2;
+}
+
+.narration-panel {
+    -fx-min-height: 420;
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 16;
+    -fx-padding: 22 18 18 18;
+}
+
+.phase-chip {
+    -fx-alignment: center;
+    -fx-background-color: -fx-app-accent;
+    -fx-background-radius: 7;
+    -fx-text-fill: white;
+    -fx-padding: 7 10 7 10;
+    -fx-font-size: 9px;
+}
+
+.narration-text {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-line-spacing: 4px;
+}
+
+.tick-label,
+.legend-label {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 9px;
+}
+
+.signal-swatch {
+    -fx-min-width: 9;
+    -fx-pref-width: 9;
+    -fx-min-height: 9;
+    -fx-pref-height: 9;
+    -fx-background-radius: 50%;
+}
+
+.playback-bar {
+    -fx-border-color: -fx-app-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.playback-button,
+.playback-primary-button {
+    -fx-min-width: 42;
+    -fx-pref-width: 42;
+    -fx-min-height: 40;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+
+.playback-button {
+    -fx-background-color: -fx-app-surface;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 10;
+    -fx-text-fill: -fx-app-text;
+}
+
+.playback-button:hover {
+    -fx-background-color: -fx-app-hover;
+}
+
+.playback-primary-button {
+    -fx-min-width: 104;
+    -fx-pref-width: 104;
+    -fx-background-color: -fx-app-accent;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+}
+
+.playback-primary-button:hover {
+    -fx-background-color: -fx-app-accent-hover;
+}
+
+.speed-control {
+    -fx-padding: 0 0 0 12;
+}
+
+.speed-control > .label:first-child {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 8px;
+}
+
+.speed-slider {
+    -fx-pref-width: 220;
+}
+
+.speed-slider .track {
+    -fx-background-color: -fx-app-border;
+}
+
+.speed-slider .thumb {
+    -fx-background-color: -fx-app-accent;
+}
+
+.speed-value {
+    -fx-min-width: 38;
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 11px;
+}

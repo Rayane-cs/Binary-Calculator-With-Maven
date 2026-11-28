@@ -1,0 +1,8 @@
+flowchart LR
+    ai[A bit i] --> and[AND]
+    bj[B bit j] --> and
+    and -->|partial product p(i,j)| fa[Full adder cell]
+    sumIn[Running sum s(k)] --> fa
+    carryIn[Carry c(k)] --> fa
+    fa -->|sum for column k| sumOut[Sum s(k)]
+    fa -->|carry to column k + 1| carryOut[Carry c(k + 1)]

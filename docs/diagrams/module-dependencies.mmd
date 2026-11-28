@@ -1,0 +1,12 @@
+flowchart LR
+    parent[Parent Maven POM\nversion and plugin management]
+    bdd[calculator-bdd\nCucumber and JUnit Platform]
+    ui[calculator-ui\nJavaFX views and view-models]
+    core[calculator-core\nPure Java gates, ALU, trace]
+    parent -. aggregates .-> bdd
+    parent -. aggregates .-> ui
+    parent -. aggregates .-> core
+    bdd -->|test scope| ui
+    ui -->|compile scope| core
+    independent[Core has no JavaFX dependency]
+    core --- independent

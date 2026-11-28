@@ -1,0 +1,28 @@
+.calculator-root {
+    -fx-app-background: #111723;
+    -fx-app-surface: #1A2332;
+    -fx-app-muted-surface: #232E40;
+    -fx-app-hover: #2B3950;
+    -fx-app-border: #2C384B;
+    -fx-app-text: #EAF0FB;
+    -fx-app-muted: #A5B3C8;
+    -fx-app-accent: #626FE0;
+    -fx-app-accent-hover: #7682EE;
+    -fx-app-accent-glow: #7682EE;
+    -fx-app-shadow: #070B12;
+    -fx-input-cell: #232E40;
+    -fx-input-zero: #A5B3C8;
+    -fx-input-one-cell: #30386B;
+    -fx-input-one: #B9BEFF;
+    -fx-input-one-border: #525CA6;
+    -fx-input-glow: #6974FF;
+    -fx-result-cell: #252F53;
+    -fx-result-text: #CCD0FF;
+    -fx-result-border: #3E4A78;
+    -fx-carry-cell: #45371F;
+    -fx-carry-text: #F2C574;
+    -fx-fraction-cell: #1E3B3A;
+    -fx-fraction-text: #87DCCB;
+    -fx-error-surface: #492727;
+    -fx-error-text: #FFAAA5;
+}

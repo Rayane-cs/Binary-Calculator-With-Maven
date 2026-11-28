@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1080" viewBox="0 0 1520 1080">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="760.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">Core and UI classes</text>
+<text x="760.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">The core owns arithmetic and trace data; JavaFX views replay it through view-models.</text>
+<rect x="35" y="115" width="700" height="910" rx="24" fill="#EAF2FF" stroke="#CBD5E1" stroke-width="3"/>
+<text x="385.0" y="149.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="22" font-weight="700">calculator-core · pure Java</text>
+<rect x="775" y="115" width="710" height="910" rx="24" fill="#ECF8F6" stroke="#CBD5E1" stroke-width="3"/>
+<text x="1130.0" y="149.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="22" font-weight="700">calculator-ui · JavaFX</text>
+<polyline points="420,300 330,390" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="330,390 334.2094211367482,376.6478176430406 343.3521823569594,385.7905788632518" fill="#2F6FED"/>
+<polyline points="330,440 390,440" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="390,440 377.58207108109,446.46490845758075 377.58207108109,433.53509154241925" fill="#2F6FED"/>
+<polyline points="540,540 540,490" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="540,490 546.4649084575808,502.41792891891 533.5350915424192,502.41792891891" fill="#2F6FED"/>
+<polyline points="205,540 430,490" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="430,490 419.2802140265347,499.0047869871028 416.4753429236173,486.38286702397454" fill="#2F6FED"/>
+<polyline points="175,700 205,630" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="205,630 206.0505266287641,643.9605298539224 194.16614967214997,638.8672254439449" fill="#2F6FED"/>
+<polyline points="325,700 490,630" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="490,630 481.0931498766769,640.8012971850912 476.04341186058224,628.898343290011" fill="#2F6FED"/>
+<polyline points="390,740 430,740" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="430,740 417.58207108109,746.4649084575808 417.58207108109,733.5350915424192" fill="#2F6FED"/>
+<polyline points="235,780 340,875" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="340,875 326.45426818158086,871.4626069622577 335.1290546264441,861.8746851021458" fill="#2F6FED"/>
+<polyline points="825,250 750,250 750,660 235,660 235,700" fill="none" stroke="#6658C7" stroke-width="3"/>
+<polygon points="235,700 228.53509154241925,687.58207108109 241.46490845758075,687.58207108109" fill="#6658C7"/>
+<polyline points="1380,625 1460,625 1460,285 1450,285" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1450,285 1462.41792891891,278.53509154241925 1462.41792891891,291.46490845758075" fill="#138A8A"/>
+<rect x="90" y="190" width="300" height="110" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="240.0" y="233.125" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">BitWord</text>
+<text x="240.0" y="256.875" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">16-bit immutable value</text>
+<rect x="420" y="190" width="280" height="110" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="560.0" y="233.125" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">Gate</text>
+<text x="560.0" y="256.875" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">AND · OR · XOR · NOT</text>
+<rect x="80" y="390" width="250" height="100" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="205.0" y="429.375" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">HalfAdder / FullAdder</text>
+<text x="205.0" y="450.625" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Gate-level sum and carry</text>
+<rect x="390" y="390" width="300" height="100" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="540.0" y="428.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">RippleCarryAdder</text>
+<text x="540.0" y="451.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">16 chained full adders</text>
+<rect x="390" y="540" width="300" height="90" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="540.0" y="573.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">ArrayMultiplier</text>
+<text x="540.0" y="596.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">AND matrix + adder rows</text>
+<rect x="80" y="540" width="250" height="90" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="205.0" y="573.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Divider</text>
+<text x="205.0" y="596.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Shift and subtract</text>
+<rect x="80" y="700" width="310" height="80" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="235.0" y="728.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Alu</text>
+<text x="235.0" y="751.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Operation and mode dispatch</text>
+<rect x="430" y="700" width="280" height="80" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="570.0" y="729.375" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">AluResult · Flags</text>
+<text x="570.0" y="750.625" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Result and C / V / Z / N</text>
+<rect x="210" y="875" width="360" height="92" rx="18" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="390.0" y="909.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Trace · TraceTick · TraceEvent</text>
+<text x="390.0" y="932.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">NarrationEntry</text>
+<polyline points="1320,500 1295,580" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1295,580 1292.5333319804604,566.2190149524288 1304.8745833456408,570.0756560040477" fill="#138A8A"/>
+<polyline points="1030,580 975,500" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="975,500 987.3624702582829,506.5703370623637 976.7077590479677,513.8954510194554" fill="#138A8A"/>
+<polyline points="1125,790 1125,675" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1125,675 1131.4649084575808,687.41792891891 1118.5350915424192,687.41792891891" fill="#138A8A"/>
+<rect x="825" y="190" width="300" height="145" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="975.0" y="241.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">CalculatorViewModel</text>
+<text x="975.0" y="262.5" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Input, mode, result, flags</text>
+<text x="975.0" y="283.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">compute() and clear()</text>
+<rect x="1150" y="190" width="300" height="145" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="1300.0" y="251.875" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">PlaybackViewModel</text>
+<text x="1300.0" y="273.125" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Trace, tick, speed, play state</text>
+<rect x="825" y="390" width="300" height="110" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="975.0" y="434.375" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">SettingsViewModel</text>
+<text x="975.0" y="455.625" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Mode, theme, speed, sound</text>
+<rect x="1150" y="390" width="300" height="110" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="1300.0" y="435.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">CalculatorSessionViewModel</text>
+<text x="1300.0" y="455.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">Screen and keyboard routing</text>
+<rect x="860" y="580" width="520" height="95" rx="18" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="1120.0" y="616.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">CalculatorView · CircuitView · SettingsPanel</text>
+<text x="1120.0" y="638.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">JavaFX scene graph and trace presentation</text>
+<rect x="950" y="790" width="350" height="100" rx="18" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="1125.0" y="829.375" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Launcher → BinaryCalculatorApplication</text>
+<text x="1125.0" y="850.625" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">JavaFX entry point</text>
+<text x="750" y="1035.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">Dependency direction: calculator-ui → calculator-core. Core has no JavaFX dependency.</text>
+</svg>

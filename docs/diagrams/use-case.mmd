@@ -1,0 +1,19 @@
+flowchart LR
+    student([Student])
+    subgraph app[Binary Calculator]
+        inputs([Enter two 16-bit words])
+        operation([Choose an operation])
+        compute([Compute and inspect result])
+        mode([Change signed or unsigned mode])
+        playback([Play, pause, step, or restart trace])
+        settings([Adjust speed, theme, and sound])
+    end
+    student --- inputs
+    student --- operation
+    student --- compute
+    student --- mode
+    student --- playback
+    student --- settings
+    inputs --> compute
+    operation --> compute
+    compute --> playback
