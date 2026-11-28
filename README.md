@@ -8,7 +8,9 @@ fractional bits and the integer remainder. Arithmetic results include a determin
 and narration. Calculator input, settings, and playback state live in scene-graph-free view
 models, with clipboard access behind an interface. The main view has 16 editable bit cells per
 operand, grouped by four, with decimal equivalents, result and carry cells, flags, and light and
-dark themes. The circuit visualization is planned for a later step.
+dark themes. Compute opens a trace-driven circuit view with gate schematics, signal values,
+narration, flags, and playback controls for addition, subtraction, multiplication, division, and
+modulo.
 
 ## Prerequisites
 

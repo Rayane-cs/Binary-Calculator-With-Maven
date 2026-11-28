@@ -9,6 +9,7 @@ import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel.Theme;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyStringProperty;
 import javafx.beans.binding.StringBinding;
@@ -36,11 +37,13 @@ public final class CalculatorView extends BorderPane {
 
     private final CalculatorViewModel calculator;
     private final SettingsViewModel settings;
+    private final Runnable computeAction;
 
     /** Creates the main view and binds its display to calculator and settings state. */
-    public CalculatorView(CalculatorViewModel calculator, SettingsViewModel settings) {
-        this.calculator = calculator;
-        this.settings = settings;
+    public CalculatorView(CalculatorViewModel calculator, SettingsViewModel settings, Runnable computeAction) {
+        this.calculator = Objects.requireNonNull(calculator, "calculator");
+        this.settings = Objects.requireNonNull(settings, "settings");
+        this.computeAction = Objects.requireNonNull(computeAction, "computeAction");
         getStyleClass().add("calculator-root");
         setPadding(new Insets(28, 40, 24, 40));
         setTop(createHeader());
@@ -55,7 +58,7 @@ public final class CalculatorView extends BorderPane {
         setOnKeyPressed(event -> {
             KeyCode key = event.getCode();
             if (key == KeyCode.ENTER) {
-                calculator.pressKey("Enter");
+                computeAction.run();
                 event.consume();
             } else if (key == KeyCode.DIGIT0 || key == KeyCode.NUMPAD0) {
                 calculator.pressKey("0");
@@ -309,8 +312,7 @@ public final class CalculatorView extends BorderPane {
         HBox.setHgrow(spacer, Priority.ALWAYS);
         Button compute = new Button("Compute   ↵");
         compute.getStyleClass().add("primary-button");
-        compute.setDefaultButton(true);
-        compute.setOnAction(event -> calculator.compute());
+        compute.setOnAction(event -> computeAction.run());
 
         HBox actions = new HBox(12, clear, copy, spacer, compute);
         actions.setAlignment(Pos.CENTER_LEFT);

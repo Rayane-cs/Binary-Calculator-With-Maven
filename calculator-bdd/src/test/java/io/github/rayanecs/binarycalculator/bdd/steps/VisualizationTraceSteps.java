@@ -210,7 +210,7 @@ public class VisualizationTraceSteps {
         session.backToCalculator();
     }
 
-    @Then("playback is paused")
+    @Then("the circuit playback is paused")
     public void playbackIsPaused() {
         assertFalse(sessionPlayback.isPlaying());
     }

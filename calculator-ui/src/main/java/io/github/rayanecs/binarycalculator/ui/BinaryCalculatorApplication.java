@@ -1,6 +1,7 @@
 package io.github.rayanecs.binarycalculator.ui;
 
-import io.github.rayanecs.binarycalculator.ui.view.CalculatorView;
+import io.github.rayanecs.binarycalculator.ui.view.CalculatorShellView;
+import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorSessionViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.PlaybackViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel;
@@ -22,7 +23,8 @@ public class BinaryCalculatorApplication extends Application {
         });
         PlaybackViewModel playback = new PlaybackViewModel();
         SettingsViewModel settings = new SettingsViewModel(calculator, playback);
-        CalculatorView view = new CalculatorView(calculator, settings);
+        CalculatorSessionViewModel session = new CalculatorSessionViewModel(calculator, playback);
+        CalculatorShellView view = new CalculatorShellView(calculator, playback, settings, session);
         Scene scene = new Scene(view, WindowDefaults.INITIAL_WIDTH, WindowDefaults.INITIAL_HEIGHT);
         view.applyTheme(scene);
         stage.setTitle(WindowDefaults.WINDOW_TITLE);

@@ -53,7 +53,7 @@ Feature: Trace driven circuit visualization
     And the current narration phase is "ADD"
     When I return to the calculator
     Then the active calculator screen is "CALCULATOR"
-    And playback is paused
+    And the circuit playback is paused
 
   Scenario: A zero divisor stays on the calculator screen
     Given a circuit playback session is initialized
