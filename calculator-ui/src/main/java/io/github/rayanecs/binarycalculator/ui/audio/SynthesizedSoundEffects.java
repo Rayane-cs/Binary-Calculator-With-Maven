@@ -53,7 +53,8 @@ public final class SynthesizedSoundEffects implements AutoCloseable {
         }
         try {
             openLine();
-            line.write(samples(cue), 0, sampleCount(cue) * 2);
+            byte[] tone = samples(cue);
+            line.write(tone, 0, tone.length);
         } catch (LineUnavailableException | RuntimeException exception) {
             unavailable = true;
         }
