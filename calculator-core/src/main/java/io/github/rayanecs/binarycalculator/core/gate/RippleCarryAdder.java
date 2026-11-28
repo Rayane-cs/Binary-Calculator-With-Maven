@@ -20,11 +20,7 @@ public final class RippleCarryAdder {
         Objects.requireNonNull(b, "b");
 
         List<NarrationEntry> narration = new ArrayList<>();
-        narration.add(new NarrationEntry(
-                0,
-                NarrationEntry.Phase.LOAD,
-                "Loaded A=" + a.toFixedWidthBinary() + ", B=" + b.toFixedWidthBinary() + ", carry-in="
-                        + bitText(carryIn) + "."));
+        narration.add(loadNarration(a, b, carryIn));
         return addTraced(a, b, carryIn, "b", 1, 0, inputEvents(a, b, carryIn), narration);
     }
 
@@ -35,10 +31,7 @@ public final class RippleCarryAdder {
 
         List<TraceEvent> events = inputEvents(a, b, true);
         List<NarrationEntry> narration = new ArrayList<>();
-        narration.add(new NarrationEntry(
-                0,
-                NarrationEntry.Phase.LOAD,
-                "Loaded A=" + a.toFixedWidthBinary() + ", B=" + b.toFixedWidthBinary() + ", carry-in=1."));
+        narration.add(loadNarration(a, b, true));
 
         boolean[] invertedBits = new boolean[BitWord.WIDTH];
         for (int position = 0; position < BitWord.WIDTH; position++) {
@@ -125,6 +118,14 @@ public final class RippleCarryAdder {
         String total = carryOut ? "1" + bitText(sum) : bitText(sum);
         return bitText(a) + " + " + bitText(b) + (carryIn ? " + 1" : "") + " = " + total + " -> write "
                 + bitText(sum) + ", carry " + bitText(carryOut);
+    }
+
+    private static NarrationEntry loadNarration(BitWord a, BitWord b, boolean carryIn) {
+        return new NarrationEntry(
+                0,
+                NarrationEntry.Phase.LOAD,
+                "Loaded A=" + a.toFixedWidthBinary() + ", B=" + b.toFixedWidthBinary() + ", carry-in="
+                        + bitText(carryIn) + ".");
     }
 
     private static String bitText(boolean bit) {
