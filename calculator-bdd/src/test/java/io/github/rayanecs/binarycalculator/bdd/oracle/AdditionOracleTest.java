@@ -59,8 +59,8 @@ public class AdditionOracleTest {
                 ? (long) aValue * bValue
                 : subtraction ? aValue - bValue : aValue + bValue;
         int lowWord = (int) (fullResult & WORD_MASK);
-        int signedA = aValue >= SIGN_BIT ? aValue - MODULUS : aValue;
-        int signedB = bValue >= SIGN_BIT ? bValue - MODULUS : bValue;
+        int signedA = signedValue(aValue);
+        int signedB = signedValue(bValue);
         long signedResult = multiplication
                 ? (long) signedA * signedB
                 : subtraction ? signedA - signedB : signedA + signedB;
