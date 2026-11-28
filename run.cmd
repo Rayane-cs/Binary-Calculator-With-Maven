@@ -2,11 +2,11 @@
 setlocal
 pushd "%~dp0"
 
-call mvnw.cmd -pl calculator-core install
+call mvnw.cmd --batch-mode --no-transfer-progress -pl calculator-core -am install
 if errorlevel 1 exit /b %errorlevel%
 
 pushd calculator-ui
-call ..\mvnw.cmd javafx:run
+call ..\mvnw.cmd --batch-mode --no-transfer-progress javafx:run
 set "exitCode=%errorlevel%"
 popd
 popd
