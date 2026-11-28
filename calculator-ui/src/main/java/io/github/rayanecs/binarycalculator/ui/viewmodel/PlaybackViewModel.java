@@ -4,7 +4,6 @@ import io.github.rayanecs.binarycalculator.core.trace.Trace;
 import io.github.rayanecs.binarycalculator.core.trace.TraceEvent;
 import io.github.rayanecs.binarycalculator.core.trace.NarrationEntry;
 import io.github.rayanecs.binarycalculator.core.trace.TraceTick;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -214,7 +213,7 @@ public final class PlaybackViewModel {
         TreeSet<Integer> ticks = new TreeSet<>();
         trace.ticks().forEach(tick -> ticks.add(tick.tick()));
         trace.narrationEntries().forEach(entry -> ticks.add(entry.tick()));
-        return new ArrayList<>(ticks);
+        return ticks.stream().toList();
     }
 
     private void setCurrentTick(int tick) {
