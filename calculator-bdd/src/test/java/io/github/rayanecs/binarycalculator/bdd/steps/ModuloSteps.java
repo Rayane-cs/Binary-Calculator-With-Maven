@@ -58,7 +58,7 @@ public class ModuloSteps {
     public void theModuloTraceIsAShortDivideSummary() {
         assertNotNull(result, () -> String.valueOf(error));
         assertTrue(result.trace().narrationEntries().stream()
-                .anyMatch(entry -> "DIVIDE".equals(entry.phase().name())));
+                .anyMatch(entry -> entry.phase() == NarrationEntry.Phase.DIVIDE));
         assertTrue(result.trace().ticks().stream()
                 .flatMap(tick -> tick.events().stream())
                 .allMatch(event -> event.gateType() == TraceEvent.GateType.INPUT));

@@ -125,6 +125,9 @@ public class AdditionOracleTest {
 
         AluResult division = Alu.execute(a, b, "/", mode);
         String summary = divideSummary(division);
+        AluResult.DivisionDetails details = division.divisionDetails().orElseThrow();
+        assertEquals(expectedDisplay, division.result().toBinaryString() + "." + details.fractionalBits());
+        assertEquals(expectedRemainder, details.remainder().toBinaryString());
         assertTrue(summary.contains(expectedDisplay));
         assertTrue(summary.contains("remainder " + expectedRemainder));
         boolean overflow = mode == Mode.SIGNED && (quotient < -SIGN_BIT || quotient >= SIGN_BIT);

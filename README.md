@@ -1,10 +1,11 @@
 # Binary Calculator With Maven
 
 A JavaFX desktop calculator project organized as a Maven multi-module build. Its core currently
-supports gate-based 16-bit addition, two's-complement subtraction, and hardware array
-multiplication in signed and unsigned modes, including carry, overflow, zero, and negative
-flags. Arithmetic results include a deterministic per-gate trace and narration. Division,
-modulo, and the circuit visualization are planned for later steps.
+supports gate-based 16-bit addition, two's-complement subtraction, hardware array
+multiplication, and shift-and-subtract division with modulo in signed and unsigned modes.
+Results include carry, overflow, zero, and negative flags; division returns two truncated
+fractional bits and the integer remainder. Arithmetic results include a deterministic trace
+and narration. The circuit visualization is planned for a later step.
 
 ## Prerequisites
 

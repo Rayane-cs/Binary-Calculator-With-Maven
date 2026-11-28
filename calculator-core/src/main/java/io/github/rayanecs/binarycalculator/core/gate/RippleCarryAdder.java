@@ -58,6 +58,18 @@ public final class RippleCarryAdder {
                 narration);
     }
 
+    static Difference subtractWithoutTrace(BitWord a, BitWord b) {
+        boolean[] difference = new boolean[BitWord.WIDTH];
+        boolean carry = true;
+        for (int position = 0; position < BitWord.WIDTH; position++) {
+            AdderResult cell = FullAdder.add(
+                    a.bitAt(position), Gate.NOT.evaluate(b.bitAt(position)), carry);
+            difference[position] = cell.sum();
+            carry = cell.carry();
+        }
+        return new Difference(BitWord.fromLeastSignificantFirst(difference), carry);
+    }
+
     private static Result addTraced(
             BitWord a,
             BitWord b,
@@ -142,5 +154,8 @@ public final class RippleCarryAdder {
         public boolean signedOverflow() {
             return carryIntoMostSignificantBit ^ carryOut;
         }
+    }
+
+    record Difference(BitWord word, boolean noBorrow) {
     }
 }

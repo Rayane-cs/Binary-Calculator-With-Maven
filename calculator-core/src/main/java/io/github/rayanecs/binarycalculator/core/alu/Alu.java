@@ -1,15 +1,17 @@
 package io.github.rayanecs.binarycalculator.core.alu;
 
-import io.github.rayanecs.binarycalculator.core.gate.RippleCarryAdder;
 import io.github.rayanecs.binarycalculator.core.gate.ArrayMultiplier;
+import io.github.rayanecs.binarycalculator.core.gate.Divider;
+import io.github.rayanecs.binarycalculator.core.gate.RippleCarryAdder;
 import java.util.Objects;
+import java.util.Optional;
 
 /** Executes supported arithmetic operations using the core gate network. */
 public final class Alu {
     private Alu() {
     }
 
-    /** Executes 16-bit addition or two's-complement subtraction. */
+    /** Executes one supported 16-bit arithmetic operation. */
     public static AluResult execute(BitWord a, BitWord b, String operator, Mode mode) {
         Objects.requireNonNull(a, "a");
         Objects.requireNonNull(b, "b");
@@ -24,10 +26,20 @@ public final class Alu {
                     product.word().mostSignificantBit());
             return new AluResult(product.word(), product.carryOut(), flags, product.trace());
         }
+        if ("/".equals(operator) || "%".equals(operator)) {
+            Divider.Result division = Divider.divide(a, b, mode);
+            boolean modulo = "%".equals(operator);
+            BitWord word = modulo ? division.remainder() : division.quotient();
+            Flags flags = new Flags(false, !modulo && division.overflow(), word.isZero(), word.mostSignificantBit());
+            Optional<AluResult.DivisionDetails> details = modulo
+                    ? Optional.empty()
+                    : Optional.of(new AluResult.DivisionDetails(division.remainder(), division.fractionalBits()));
+            return new AluResult(word, false, flags, division.trace(), details);
+        }
         boolean subtraction = "-".equals(operator);
         if (!subtraction && !"+".equals(operator)) {
             throw new IllegalArgumentException(
-                    "Only addition (+), subtraction (-), and multiplication (*) are currently supported.");
+                    "Only addition (+), subtraction (-), multiplication (*), division (/), and modulo (%) are supported.");
         }
 
         RippleCarryAdder.Result result = subtraction

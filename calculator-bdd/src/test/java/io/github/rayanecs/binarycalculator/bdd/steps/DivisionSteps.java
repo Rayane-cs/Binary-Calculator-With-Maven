@@ -51,23 +51,16 @@ public class DivisionSteps {
     @Then("the division display is {string}")
     public void theDivisionDisplayIs(String expected) {
         assertNotNull(result, () -> String.valueOf(error));
-        String summary = result.trace().narrationEntries().stream()
-                .filter(entry -> "DIVIDE".equals(entry.phase().name()))
-                .map(NarrationEntry::text)
-                .findFirst()
-                .orElse("");
-        assertTrue(summary.contains(expected));
+        String actual = result.result().toBinaryString() + "."
+                + result.divisionDetails().orElseThrow().fractionalBits();
+        assertEquals(expected, actual);
     }
 
     @Then("the division remainder is {string}")
     public void theDivisionRemainderIs(String expected) {
         assertNotNull(result, () -> String.valueOf(error));
-        String summary = result.trace().narrationEntries().stream()
-                .filter(entry -> "DIVIDE".equals(entry.phase().name()))
-                .map(NarrationEntry::text)
-                .findFirst()
-                .orElse("");
-        assertTrue(summary.contains("remainder " + expected));
+        String actual = result.divisionDetails().orElseThrow().remainder().toBinaryString();
+        assertEquals(expected, actual);
     }
 
     @Then("the division flag V is {int}")
@@ -80,7 +73,7 @@ public class DivisionSteps {
     public void theDivisionTraceIsAShortDivideSummary() {
         assertNotNull(result, () -> String.valueOf(error));
         assertTrue(result.trace().narrationEntries().stream()
-                .anyMatch(entry -> "DIVIDE".equals(entry.phase().name())));
+                .anyMatch(entry -> entry.phase() == NarrationEntry.Phase.DIVIDE));
         assertTrue(result.trace().ticks().stream()
                 .flatMap(tick -> tick.events().stream())
                 .allMatch(event -> event.gateType() == TraceEvent.GateType.INPUT));

@@ -23,6 +23,8 @@ public record NarrationEntry(int tick, Phase phase, String text) {
         PARTIAL_PRODUCTS,
         /** One shifted partial-product row is added to the running product. */
         SUM_ROWS,
+        /** A quotient, fractional bits, and remainder are summarized. */
+        DIVIDE,
         /** One full-adder column is evaluated. */
         ADD,
         /** The 16-bit result and final carry are available. */
