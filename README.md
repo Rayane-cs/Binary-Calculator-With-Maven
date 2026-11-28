@@ -1,7 +1,9 @@
 # Binary Calculator With Maven
 
-A JavaFX desktop calculator project organized as a Maven multi-module build. The current
-application is an empty, resizable window that provides the starting point for future work.
+A JavaFX desktop calculator project organized as a Maven multi-module build. Its core currently
+supports gate-based 16-bit addition in signed and unsigned modes, including carry, overflow,
+zero, and negative flags. Other arithmetic operations and the circuit visualization are planned
+for later steps.
 
 ## Prerequisites
 
