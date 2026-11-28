@@ -19,8 +19,11 @@ public final class Alu {
         }
 
         RippleCarryAdder.Result sum = RippleCarryAdder.add(a, b, false);
+        return new AluResult(sum.word(), sum.carryOut(), flagsFor(sum, mode));
+    }
+
+    private static Flags flagsFor(RippleCarryAdder.Result sum, Mode mode) {
         boolean overflow = mode == Mode.UNSIGNED ? sum.carryOut() : sum.signedOverflow();
-        Flags flags = new Flags(sum.carryOut(), overflow, sum.word().isZero(), sum.word().mostSignificantBit());
-        return new AluResult(sum.word(), sum.carryOut(), flags);
+        return new Flags(sum.carryOut(), overflow, sum.word().isZero(), sum.word().mostSignificantBit());
     }
 }
