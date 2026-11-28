@@ -1,11 +1,14 @@
 package io.github.rayanecs.binarycalculator.bdd.oracle;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.rayanecs.binarycalculator.core.alu.Alu;
 import io.github.rayanecs.binarycalculator.core.alu.AluResult;
 import io.github.rayanecs.binarycalculator.core.alu.BitWord;
 import io.github.rayanecs.binarycalculator.core.alu.Mode;
+import io.github.rayanecs.binarycalculator.core.trace.NarrationEntry;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -46,6 +49,7 @@ public class AdditionOracleTest {
         assertMatchesOracle(aValue, bValue, mode, "+");
         assertMatchesOracle(aValue, bValue, mode, "-");
         assertMatchesOracle(aValue, bValue, mode, "*");
+        assertDivisionMatchesOracle(aValue, bValue, mode);
     }
 
     private void assertMatchesOracle(int aValue, int bValue, Mode mode, String operator) {
@@ -85,6 +89,65 @@ public class AdditionOracleTest {
         assertEquals(overflow, actual.flags().overflow());
         assertEquals(lowWord == 0, actual.flags().zero());
         assertEquals((lowWord & SIGN_BIT) != 0, actual.flags().negative());
+    }
+
+    private void assertDivisionMatchesOracle(int aValue, int bValue, Mode mode) {
+        BitWord a = BitWord.fromBinary(toFixedWidthBinary(aValue));
+        BitWord b = BitWord.fromBinary(toFixedWidthBinary(bValue));
+        if (bValue == 0) {
+            assertThrows(ArithmeticException.class, () -> Alu.execute(a, b, "/", mode));
+            assertThrows(ArithmeticException.class, () -> Alu.execute(a, b, "%", mode));
+            return;
+        }
+
+        int dividend = mode == Mode.SIGNED ? signedValue(aValue) : aValue;
+        int divisor = mode == Mode.SIGNED ? signedValue(bValue) : bValue;
+        int quotient = dividend / divisor;
+        int remainder = dividend % divisor;
+        int fractionalValue = 0;
+        int fractionalRemainder = Math.abs(remainder);
+        int absoluteDivisor = Math.abs(divisor);
+        for (int bit = 0; bit < 2; bit++) {
+            fractionalRemainder *= 2;
+            boolean set = fractionalRemainder >= absoluteDivisor;
+            fractionalValue = fractionalValue * 2 + (set ? 1 : 0);
+            if (set) {
+                fractionalRemainder -= absoluteDivisor;
+            }
+        }
+
+        boolean negative = (dividend < 0) != (divisor < 0);
+        int encodedFixedPoint = (int) (quotient * 4L + (negative ? -fractionalValue : fractionalValue)) & 0x3FFFF;
+        int integerBits = encodedFixedPoint >>> 2;
+        String expectedDisplay = BitWord.fromBinary(toFixedWidthBinary(integerBits)).toBinaryString()
+                + "." + twoBitString(encodedFixedPoint & 3);
+        String expectedRemainder = BitWord.fromBinary(toFixedWidthBinary(remainder & WORD_MASK)).toBinaryString();
+
+        AluResult division = Alu.execute(a, b, "/", mode);
+        String summary = divideSummary(division);
+        assertTrue(summary.contains(expectedDisplay));
+        assertTrue(summary.contains("remainder " + expectedRemainder));
+        boolean overflow = mode == Mode.SIGNED && (quotient < -SIGN_BIT || quotient >= SIGN_BIT);
+        assertEquals(overflow, division.flags().overflow());
+
+        AluResult modulo = Alu.execute(a, b, "%", mode);
+        assertEquals(expectedRemainder, modulo.result().toBinaryString());
+    }
+
+    private int signedValue(int value) {
+        return value >= SIGN_BIT ? value - MODULUS : value;
+    }
+
+    private String twoBitString(int value) {
+        return value < 2 ? "0" + value : Integer.toBinaryString(value);
+    }
+
+    private String divideSummary(AluResult result) {
+        return result.trace().narrationEntries().stream()
+                .filter(entry -> "DIVIDE".equals(entry.phase().name()))
+                .map(NarrationEntry::text)
+                .findFirst()
+                .orElse("");
     }
 
     private String toFixedWidthBinary(int value) {
