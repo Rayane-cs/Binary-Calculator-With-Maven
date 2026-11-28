@@ -19,22 +19,62 @@ public final class RippleCarryAdder {
         Objects.requireNonNull(a, "a");
         Objects.requireNonNull(b, "b");
 
-        boolean[] sumBits = new boolean[BitWord.WIDTH];
-        List<TraceEvent> events = new ArrayList<>();
         List<NarrationEntry> narration = new ArrayList<>();
-        for (int position = 0; position < BitWord.WIDTH; position++) {
-            String aWireId = "a[" + position + "]";
-            String bWireId = "b[" + position + "]";
-            events.add(new TraceEvent("input." + aWireId, GateType.INPUT, List.of(), aWireId, a.bitAt(position), 0));
-            events.add(new TraceEvent("input." + bWireId, GateType.INPUT, List.of(), bWireId, b.bitAt(position), 0));
-        }
-        events.add(new TraceEvent("input.carry[0]", GateType.INPUT, List.of(), "carry[0]", carryIn, 0));
         narration.add(new NarrationEntry(
                 0,
                 NarrationEntry.Phase.LOAD,
                 "Loaded A=" + a.toFixedWidthBinary() + ", B=" + b.toFixedWidthBinary() + ", carry-in="
                         + bitText(carryIn) + "."));
+        return addTraced(a, b, carryIn, "b", 1, 0, inputEvents(a, b, carryIn), narration);
+    }
 
+    /** Subtracts two words as A + NOT(B) + 1 through the same ripple-carry cells. */
+    public static Result subtract(BitWord a, BitWord b) {
+        Objects.requireNonNull(a, "a");
+        Objects.requireNonNull(b, "b");
+
+        List<TraceEvent> events = inputEvents(a, b, true);
+        List<NarrationEntry> narration = new ArrayList<>();
+        narration.add(new NarrationEntry(
+                0,
+                NarrationEntry.Phase.LOAD,
+                "Loaded A=" + a.toFixedWidthBinary() + ", B=" + b.toFixedWidthBinary() + ", carry-in=1."));
+
+        boolean[] invertedBits = new boolean[BitWord.WIDTH];
+        for (int position = 0; position < BitWord.WIDTH; position++) {
+            String bWireId = "b[" + position + "]";
+            String invertedWireId = "not-b[" + position + "]";
+            TraceEvent inversion = Gate.NOT.evaluateAndTrace(
+                    "invert-b[" + position + "]", List.of(bWireId), invertedWireId, 1, b.bitAt(position));
+            invertedBits[position] = inversion.value();
+            events.add(inversion);
+        }
+        narration.add(new NarrationEntry(
+                1,
+                NarrationEntry.Phase.INVERT,
+                "Invert all 16 bits of B with NOT gates, then add 1 through the ripple-carry adder."));
+
+        return addTraced(
+                a,
+                BitWord.fromLeastSignificantFirst(invertedBits),
+                true,
+                "not-b",
+                2,
+                1,
+                events,
+                narration);
+    }
+
+    private static Result addTraced(
+            BitWord a,
+            BitWord b,
+            boolean carryIn,
+            String bWirePrefix,
+            int parallelGateTick,
+            int tickOffset,
+            List<TraceEvent> events,
+            List<NarrationEntry> narration) {
+        boolean[] sumBits = new boolean[BitWord.WIDTH];
         boolean carry = carryIn;
         boolean carryIntoMostSignificantBit = false;
         for (int position = 0; position < BitWord.WIDTH; position++) {
@@ -49,22 +89,36 @@ public final class RippleCarryAdder {
                     bBit,
                     carryInBit,
                     position,
-                    position + 1,
+                    bWirePrefix,
+                    parallelGateTick,
+                    tickOffset + position + 1,
                     events);
             sumBits[position] = cell.sum();
             carry = cell.carry();
             narration.add(new NarrationEntry(
-                    position + 1,
+                    tickOffset + position + 1,
                     NarrationEntry.Phase.ADD,
                     additionNarration(aBit, bBit, carryInBit, cell.sum(), cell.carry())));
         }
 
         BitWord word = BitWord.fromLeastSignificantFirst(sumBits);
         narration.add(new NarrationEntry(
-                BitWord.WIDTH,
+                tickOffset + BitWord.WIDTH,
                 NarrationEntry.Phase.RESULT,
                 "Result is " + word.toBinaryString() + ", carry " + bitText(carry) + "."));
         return new Result(word, carryIntoMostSignificantBit, carry, Trace.fromEvents(events, narration));
+    }
+
+    private static List<TraceEvent> inputEvents(BitWord a, BitWord b, boolean carryIn) {
+        List<TraceEvent> events = new ArrayList<>();
+        for (int position = 0; position < BitWord.WIDTH; position++) {
+            String aWireId = "a[" + position + "]";
+            String bWireId = "b[" + position + "]";
+            events.add(new TraceEvent("input." + aWireId, GateType.INPUT, List.of(), aWireId, a.bitAt(position), 0));
+            events.add(new TraceEvent("input." + bWireId, GateType.INPUT, List.of(), bWireId, b.bitAt(position), 0));
+        }
+        events.add(new TraceEvent("input.carry[0]", GateType.INPUT, List.of(), "carry[0]", carryIn, 0));
+        return events;
     }
 
     private static String additionNarration(boolean a, boolean b, boolean carryIn, boolean sum, boolean carryOut) {

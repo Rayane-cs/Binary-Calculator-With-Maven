@@ -21,11 +21,13 @@ public final class FullAdder {
             boolean b,
             boolean carryIn,
             int position,
+            String bWirePrefix,
+            int parallelGateTick,
             int tick,
             List<TraceEvent> events) {
         String prefix = "fa[" + position + "]";
         String aWireId = "a[" + position + "]";
-        String bWireId = "b[" + position + "]";
+        String bWireId = bWirePrefix + "[" + position + "]";
         String carryInWireId = "carry[" + position + "]";
         String propagateWireId = prefix + ".propagate";
         String generateWireId = prefix + ".generate";
@@ -40,7 +42,7 @@ public final class FullAdder {
                 bWireId,
                 propagateWireId,
                 generateWireId,
-                1,
+                parallelGateTick,
                 events);
         AdderResult second = HalfAdder.addTraced(
                 first.sum(),
