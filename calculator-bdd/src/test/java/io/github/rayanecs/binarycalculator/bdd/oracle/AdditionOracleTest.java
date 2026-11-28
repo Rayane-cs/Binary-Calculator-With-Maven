@@ -9,7 +9,7 @@ import io.github.rayanecs.binarycalculator.core.alu.Mode;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
-/** Compares gate-level addition with Java arithmetic for random and boundary inputs. */
+/** Compares gate-level addition and subtraction with Java arithmetic for random and boundary inputs. */
 public class AdditionOracleTest {
     private static final int WORD_MASK = 0xFFFF;
     private static final int SIGN_BIT = 0x8000;
@@ -20,7 +20,7 @@ public class AdditionOracleTest {
     };
 
     @Test
-    void additionMatchesJavaOracleForBothModesAndEdgeValues() {
+    void additionAndSubtractionMatchJavaOracleForBothModesAndEdgeValues() {
         for (Mode mode : Mode.values()) {
             verifyEdgeValues(mode);
             verifyRandomValues(mode);
@@ -43,20 +43,29 @@ public class AdditionOracleTest {
     }
 
     private void assertMatchesOracle(int aValue, int bValue, Mode mode) {
-        int fullSum = aValue + bValue;
-        int lowWord = fullSum & WORD_MASK;
-        boolean carry = (fullSum & MODULUS) != 0;
+        assertMatchesOracle(aValue, bValue, mode, "+");
+        assertMatchesOracle(aValue, bValue, mode, "-");
+    }
+
+    private void assertMatchesOracle(int aValue, int bValue, Mode mode, String operator) {
+        boolean subtraction = "-".equals(operator);
+        int fullResult = subtraction ? aValue - bValue : aValue + bValue;
+        int lowWord = fullResult & WORD_MASK;
+        boolean carry = subtraction ? aValue >= bValue : (fullResult & MODULUS) != 0;
         int signedA = aValue >= SIGN_BIT ? aValue - MODULUS : aValue;
         int signedB = bValue >= SIGN_BIT ? bValue - MODULUS : bValue;
-        int signedSum = signedA + signedB;
-        boolean overflow = mode == Mode.UNSIGNED
-                ? carry
-                : signedSum < -SIGN_BIT || signedSum >= SIGN_BIT;
+        int signedResult = subtraction ? signedA - signedB : signedA + signedB;
+        boolean overflow;
+        if (mode == Mode.UNSIGNED) {
+            overflow = subtraction ? aValue < bValue : carry;
+        } else {
+            overflow = signedResult < -SIGN_BIT || signedResult >= SIGN_BIT;
+        }
 
         AluResult actual = Alu.execute(
                 BitWord.fromBinary(toFixedWidthBinary(aValue)),
                 BitWord.fromBinary(toFixedWidthBinary(bValue)),
-                "+",
+                operator,
                 mode);
 
         assertEquals(toFixedWidthBinary(lowWord), actual.result().toFixedWidthBinary());
