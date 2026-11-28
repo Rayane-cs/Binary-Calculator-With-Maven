@@ -32,10 +32,10 @@ public final class CalculatorViewModel {
     private final ReadOnlyStringWrapper resultTextState = new ReadOnlyStringWrapper();
     private final ReadOnlyObjectWrapper<Flags> flagsState = new ReadOnlyObjectWrapper<>();
     private final ReadOnlyStringWrapper errorMessageState = new ReadOnlyStringWrapper();
-    private final ReadOnlyStringWrapper[] aBitStates = bitStates("a-bit-");
-    private final ReadOnlyStringWrapper[] bBitStates = bitStates("b-bit-");
-    private final ReadOnlyStringWrapper[] resultBitStates = bitStates("result-bit-");
-    private final ReadOnlyStringWrapper[] fractionalBitStates = bitStates("fraction-bit-");
+    private final ReadOnlyStringWrapper[] aBitStates = bitStates();
+    private final ReadOnlyStringWrapper[] bBitStates = bitStates();
+    private final ReadOnlyStringWrapper[] resultBitStates = bitStates();
+    private final ReadOnlyStringWrapper[] fractionalBitStates = bitStates();
     private String aBits = ZERO_INPUT;
     private String bBits = ZERO_INPUT;
     private String operator = "+";
@@ -373,10 +373,10 @@ public final class CalculatorViewModel {
         }
     }
 
-    private static ReadOnlyStringWrapper[] bitStates(String prefix) {
+    private static ReadOnlyStringWrapper[] bitStates() {
         ReadOnlyStringWrapper[] states = new ReadOnlyStringWrapper[BitWord.WIDTH];
         for (int bit = 0; bit < states.length; bit++) {
-            states[bit] = new ReadOnlyStringWrapper(prefix + bit, "0");
+            states[bit] = new ReadOnlyStringWrapper();
         }
         return states;
     }

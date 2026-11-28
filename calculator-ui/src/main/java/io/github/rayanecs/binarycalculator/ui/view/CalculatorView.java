@@ -183,7 +183,7 @@ public final class CalculatorView extends BorderPane {
             position.setAlignment(Pos.CENTER);
             HBox.setHgrow(position, Priority.ALWAYS);
             return position;
-        }, true);
+        });
         Label decimalHeader = new Label("DECIMAL");
         decimalHeader.getStyleClass().add("column-caption");
         decimalHeader.setPrefWidth(84);
@@ -196,7 +196,7 @@ public final class CalculatorView extends BorderPane {
     }
 
     private HBox createInputRow(Operand operand) {
-        Label marker = fixedLabel(operand == Operand.A ? "" : operatorSymbolBinding(), 28, "row-symbol");
+        Label marker = fixedLabel("", 28, "row-symbol");
         if (operand == Operand.B) {
             marker.textProperty().bind(operatorSymbolProperty());
         }
@@ -214,7 +214,7 @@ public final class CalculatorView extends BorderPane {
             cell.setMaxWidth(Double.MAX_VALUE);
             HBox.setHgrow(cell, Priority.ALWAYS);
             return cell;
-        }, false);
+        });
         Label decimal = new Label();
         decimal.getStyleClass().add("decimal-value");
         decimal.setPrefWidth(84);
@@ -248,7 +248,7 @@ public final class CalculatorView extends BorderPane {
             cell.setAlignment(Pos.CENTER);
             HBox.setHgrow(cell, Priority.ALWAYS);
             return cell;
-        }, false);
+        });
         HBox fractions = new HBox(5);
         fractions.setAlignment(Pos.CENTER_LEFT);
         Label point = new Label(".");
@@ -319,7 +319,7 @@ public final class CalculatorView extends BorderPane {
         return actions;
     }
 
-    private HBox createGroups(BitCellFactory cellFactory, boolean positions) {
+    private HBox createGroups(BitCellFactory cellFactory) {
         List<Node> groups = new ArrayList<>();
         for (int group = 0; group < 4; group++) {
             HBox cells = new HBox(4);
@@ -334,9 +334,6 @@ public final class CalculatorView extends BorderPane {
         }
         HBox row = new HBox(10, groups.toArray(Node[]::new));
         row.setAlignment(Pos.CENTER_LEFT);
-        if (positions) {
-            row.getStyleClass().add("position-groups");
-        }
         return row;
     }
 
@@ -348,10 +345,6 @@ public final class CalculatorView extends BorderPane {
         label.setAlignment(Pos.CENTER);
         label.getStyleClass().addAll(classes);
         return label;
-    }
-
-    private String operatorSymbolBinding() {
-        return operatorSymbol(calculator.operator());
     }
 
     private StringBinding operatorSymbolProperty() {
