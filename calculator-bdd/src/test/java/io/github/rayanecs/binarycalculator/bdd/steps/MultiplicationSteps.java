@@ -56,17 +56,15 @@ public class MultiplicationSteps {
     @Then("the trace contains PARTIAL_PRODUCTS followed by SUM_ROWS phases")
     public void theTraceContainsPartialProductsAndSumRowsPhases() {
         List<NarrationEntry> entries = result.trace().narrationEntries();
-        int partialProducts = entries.stream()
+        NarrationEntry partialProducts = entries.stream()
                 .filter(entry -> entry.phase() == NarrationEntry.Phase.PARTIAL_PRODUCTS)
-                .mapToInt(NarrationEntry::tick)
-                .min()
+                .findFirst()
                 .orElseThrow();
-        int sumRows = entries.stream()
+        NarrationEntry sumRows = entries.stream()
                 .filter(entry -> entry.phase() == NarrationEntry.Phase.SUM_ROWS)
-                .mapToInt(NarrationEntry::tick)
-                .min()
+                .findFirst()
                 .orElseThrow();
-        assertTrue(partialProducts <= sumRows);
+        assertTrue(entries.indexOf(partialProducts) < entries.indexOf(sumRows));
     }
 
     @Then("the trace contains all 256 partial-product AND gates")
