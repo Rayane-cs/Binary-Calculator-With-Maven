@@ -2,11 +2,17 @@ package io.github.rayanecs.binarycalculator.ui.viewmodel;
 
 import io.github.rayanecs.binarycalculator.core.alu.Mode;
 import java.util.Objects;
+import javafx.beans.property.ReadOnlyBooleanProperty;
+import javafx.beans.property.ReadOnlyBooleanWrapper;
+import javafx.beans.property.ReadOnlyObjectProperty;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 
 /** Holds theme, mode, sound, and playback-speed preferences. */
 public final class SettingsViewModel {
     private final CalculatorViewModel calculator;
     private final PlaybackViewModel playback;
+    private final ReadOnlyObjectWrapper<Theme> themeState = new ReadOnlyObjectWrapper<>(Theme.LIGHT);
+    private final ReadOnlyBooleanWrapper soundEnabledState = new ReadOnlyBooleanWrapper(true);
     private Theme theme = Theme.LIGHT;
     private boolean soundEnabled = true;
 
@@ -29,9 +35,15 @@ public final class SettingsViewModel {
         return theme;
     }
 
+    /** Returns the selected theme as an observable value. */
+    public ReadOnlyObjectProperty<Theme> themeProperty() {
+        return themeState.getReadOnlyProperty();
+    }
+
     /** Sets the selected theme. */
     public void setTheme(Theme theme) {
         this.theme = Objects.requireNonNull(theme, "theme");
+        themeState.set(theme);
     }
 
     /** Switches between light and dark themes. */
@@ -44,9 +56,15 @@ public final class SettingsViewModel {
         return soundEnabled;
     }
 
+    /** Returns whether sound effects are enabled as an observable value. */
+    public ReadOnlyBooleanProperty soundEnabledProperty() {
+        return soundEnabledState.getReadOnlyProperty();
+    }
+
     /** Enables or disables sound effects. */
     public void setSoundEnabled(boolean enabled) {
         soundEnabled = enabled;
+        soundEnabledState.set(enabled);
     }
 
     /** Switches sound effects on or off. */

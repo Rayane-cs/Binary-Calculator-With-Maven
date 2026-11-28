@@ -1,0 +1,284 @@
+.root {
+    -fx-font-family: "Cascadia Code", "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+}
+
+.calculator-root {
+    -fx-background-color: -fx-app-background;
+}
+
+.workspace-scroll,
+.workspace-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.app-header {
+    -fx-border-color: transparent transparent -fx-app-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand-mark {
+    -fx-min-width: 48;
+    -fx-min-height: 48;
+    -fx-alignment: center;
+    -fx-background-color: -fx-app-accent;
+    -fx-background-radius: 15;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+}
+
+.app-title {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+}
+
+.eyebrow,
+.column-caption,
+.footnote {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 9px;
+    -fx-font-weight: 800;
+    -fx-letter-spacing: 1.1px;
+}
+
+.quiet-button,
+.icon-button,
+.secondary-button,
+.primary-button {
+    -fx-cursor: hand;
+    -fx-background-radius: 11;
+    -fx-padding: 11 15 11 15;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+}
+
+.quiet-button,
+.icon-button,
+.secondary-button {
+    -fx-background-color: -fx-app-surface;
+    -fx-border-color: -fx-app-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 11;
+    -fx-text-fill: -fx-app-text;
+}
+
+.quiet-button:hover,
+.icon-button:hover,
+.secondary-button:hover {
+    -fx-background-color: -fx-app-hover;
+}
+
+.workspace {
+    -fx-max-width: 1350;
+}
+
+.section-title {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+}
+
+.section-note {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+.operation-card {
+    -fx-background-color: -fx-app-surface;
+    -fx-background-radius: 20;
+    -fx-border-color: -fx-app-border;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-padding: 28 26 27 26;
+    -fx-effect: dropshadow(gaussian, -fx-app-shadow, 22, 0.12, 0, 8);
+}
+
+.operator-button {
+    -fx-min-width: 48;
+    -fx-pref-width: 48;
+    -fx-min-height: 43;
+    -fx-background-color: -fx-app-muted-surface;
+    -fx-background-radius: 12;
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 17px;
+    -fx-cursor: hand;
+}
+
+.operator-button:hover {
+    -fx-background-color: -fx-app-hover;
+    -fx-text-fill: -fx-app-text;
+}
+
+.operator-button:selected {
+    -fx-background-color: -fx-app-accent;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, -fx-app-accent-glow, 12, 0.22, 0, 2);
+}
+
+.operation-rows {
+    -fx-min-width: 720;
+}
+
+.row-symbol,
+.row-name {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 12px;
+}
+
+.row-symbol {
+    -fx-font-size: 17px;
+}
+
+.second-operand .row-symbol {
+    -fx-text-fill: -fx-app-accent;
+    -fx-font-size: 19px;
+}
+
+.bit-position {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 9px;
+    -fx-font-weight: normal;
+}
+
+.bit-cell,
+.result-bit-cell,
+.fraction-cell {
+    -fx-min-width: 30;
+    -fx-pref-width: 38;
+    -fx-min-height: 42;
+    -fx-background-radius: 9;
+    -fx-font-size: 17px;
+    -fx-font-weight: 900;
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+.bit-cell {
+    -fx-background-color: -fx-input-cell;
+    -fx-text-fill: -fx-input-zero;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+}
+
+.bit-cell:selected {
+    -fx-background-color: -fx-input-one-cell;
+    -fx-text-fill: -fx-input-one;
+    -fx-border-color: -fx-input-one-border;
+    -fx-effect: dropshadow(gaussian, -fx-input-glow, 9, 0.18, 0, 0);
+}
+
+.bit-cell:focused {
+    -fx-border-color: -fx-app-accent;
+    -fx-border-width: 2;
+}
+
+.decimal-value {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-family: "Cascadia Code", "Consolas", "Monospaced";
+    -fx-font-size: 12px;
+}
+
+.result-rule {
+    -fx-background-color: -fx-app-border;
+    -fx-padding: 0;
+}
+
+.result-row {
+    -fx-padding: 0;
+}
+
+.result-symbol {
+    -fx-text-fill: -fx-app-accent;
+    -fx-font-size: 20px;
+}
+
+.carry-cell {
+    -fx-min-width: 42;
+    -fx-pref-width: 42;
+    -fx-min-height: 48;
+    -fx-background-color: -fx-carry-cell;
+    -fx-background-radius: 9;
+    -fx-text-fill: -fx-carry-text;
+    -fx-font-size: 9px;
+}
+
+.carry-cell .label:last-child {
+    -fx-font-size: 15px;
+    -fx-font-weight: 900;
+}
+
+.result-bit-cell {
+    -fx-background-color: -fx-result-cell;
+    -fx-text-fill: -fx-result-text;
+    -fx-border-color: -fx-result-border;
+    -fx-border-radius: 9;
+    -fx-border-width: 1;
+}
+
+.fraction-cell {
+    -fx-min-width: 30;
+    -fx-pref-width: 34;
+    -fx-background-color: -fx-fraction-cell;
+    -fx-text-fill: -fx-fraction-text;
+}
+
+.fraction-point {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 20px;
+}
+
+.flags-bar {
+    -fx-padding: 10 0 0 104;
+}
+
+.flag-chip {
+    -fx-min-width: 54;
+    -fx-pref-width: 54;
+    -fx-min-height: 46;
+    -fx-background-color: -fx-app-muted-surface;
+    -fx-background-radius: 10;
+}
+
+.flag-name {
+    -fx-text-fill: -fx-app-muted;
+    -fx-font-size: 9px;
+}
+
+.flag-value {
+    -fx-text-fill: -fx-app-text;
+    -fx-font-size: 15px;
+}
+
+.error-message {
+    -fx-background-color: -fx-error-surface;
+    -fx-background-radius: 10;
+    -fx-text-fill: -fx-error-text;
+    -fx-padding: 12 16 12 16;
+    -fx-font-size: 12px;
+}
+
+.action-bar {
+    -fx-border-color: -fx-app-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.primary-button {
+    -fx-background-color: -fx-app-accent;
+    -fx-text-fill: white;
+    -fx-padding: 13 20 13 20;
+}
+
+.primary-button:hover {
+    -fx-background-color: -fx-app-accent-hover;
+    -fx-effect: dropshadow(gaussian, -fx-app-accent-glow, 13, 0.22, 0, 2);
+}

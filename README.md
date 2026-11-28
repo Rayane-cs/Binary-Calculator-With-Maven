@@ -6,8 +6,9 @@ multiplication, and shift-and-subtract division with modulo in signed and unsign
 Results include carry, overflow, zero, and negative flags; division returns two truncated
 fractional bits and the integer remainder. Arithmetic results include a deterministic trace
 and narration. Calculator input, settings, and playback state live in scene-graph-free view
-models, with clipboard access behind an interface. The circuit visualization is planned for a
-later step.
+models, with clipboard access behind an interface. The main view has 16 editable bit cells per
+operand, grouped by four, with decimal equivalents, result and carry cells, flags, and light and
+dark themes. The circuit visualization is planned for a later step.
 
 ## Prerequisites
 
