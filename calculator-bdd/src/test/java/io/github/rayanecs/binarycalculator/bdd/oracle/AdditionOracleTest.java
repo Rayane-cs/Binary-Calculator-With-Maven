@@ -55,12 +55,17 @@ public class AdditionOracleTest {
                 ? (long) aValue * bValue
                 : subtraction ? aValue - bValue : aValue + bValue;
         int lowWord = (int) (fullResult & WORD_MASK);
-        boolean carry = subtraction ? aValue >= bValue : (fullResult & MODULUS) != 0;
         int signedA = aValue >= SIGN_BIT ? aValue - MODULUS : aValue;
         int signedB = bValue >= SIGN_BIT ? bValue - MODULUS : bValue;
         long signedResult = multiplication
                 ? (long) signedA * signedB
                 : subtraction ? signedA - signedB : signedA + signedB;
+        boolean carry = subtraction
+                ? aValue >= bValue
+                : (fullResult & MODULUS) != 0;
+        if (multiplication && mode == Mode.SIGNED) {
+            carry = (signedResult & MODULUS) != 0;
+        }
         boolean overflow;
         if (mode == Mode.UNSIGNED) {
             overflow = subtraction ? aValue < bValue : multiplication ? fullResult > WORD_MASK : carry;

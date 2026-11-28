@@ -1,6 +1,7 @@
 package io.github.rayanecs.binarycalculator.core.alu;
 
 import io.github.rayanecs.binarycalculator.core.gate.RippleCarryAdder;
+import io.github.rayanecs.binarycalculator.core.gate.ArrayMultiplier;
 import java.util.Objects;
 
 /** Executes supported arithmetic operations using the core gate network. */
@@ -14,9 +15,19 @@ public final class Alu {
         Objects.requireNonNull(b, "b");
         Objects.requireNonNull(operator, "operator");
         Objects.requireNonNull(mode, "mode");
+        if ("*".equals(operator)) {
+            ArrayMultiplier.Result product = ArrayMultiplier.multiply(a, b, mode);
+            Flags flags = new Flags(
+                    product.carryOut(),
+                    product.overflow(),
+                    product.word().isZero(),
+                    product.word().mostSignificantBit());
+            return new AluResult(product.word(), product.carryOut(), flags, product.trace());
+        }
         boolean subtraction = "-".equals(operator);
         if (!subtraction && !"+".equals(operator)) {
-            throw new IllegalArgumentException("Only addition (+) and subtraction (-) are currently supported.");
+            throw new IllegalArgumentException(
+                    "Only addition (+), subtraction (-), and multiplication (*) are currently supported.");
         }
 
         RippleCarryAdder.Result result = subtraction

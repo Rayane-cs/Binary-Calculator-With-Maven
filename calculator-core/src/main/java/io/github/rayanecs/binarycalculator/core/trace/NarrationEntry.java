@@ -13,12 +13,16 @@ public record NarrationEntry(int tick, Phase phase, String text) {
         Objects.requireNonNull(text, "text");
     }
 
-    /** Phases emitted by the current addition and subtraction traces. */
+    /** Phases emitted by the current arithmetic traces. */
     public enum Phase {
         /** The operand and carry-in signals are loaded. */
         LOAD,
         /** The second operand is inverted for subtraction. */
         INVERT,
+        /** The multiplier inputs are combined by the AND matrix. */
+        PARTIAL_PRODUCTS,
+        /** One shifted partial-product row is added to the running product. */
+        SUM_ROWS,
         /** One full-adder column is evaluated. */
         ADD,
         /** The 16-bit result and final carry are available. */
