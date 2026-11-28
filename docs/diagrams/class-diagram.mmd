@@ -1,0 +1,57 @@
+classDiagram
+    namespace core {
+        class BitWord {
+            +WIDTH: int
+            +bitAt(index) boolean
+        }
+        class Gate {
+            +and(a, b) boolean
+            +or(a, b) boolean
+            +xor(a, b) boolean
+            +not(a) boolean
+        }
+        class FullAdder
+        class RippleCarryAdder
+        class ArrayMultiplier
+        class Divider
+        class Alu {
+            +execute(a, b, operation, mode) AluResult
+        }
+        class AluResult
+        class Flags
+        class Trace
+        class TraceEvent
+        class TraceTick
+        class NarrationEntry
+    }
+    namespace ui {
+        class CalculatorViewModel
+        class PlaybackViewModel
+        class SettingsViewModel
+        class CalculatorSessionViewModel
+        class CalculatorView
+        class CircuitView
+        class SettingsPanel
+    }
+    FullAdder --> Gate
+    RippleCarryAdder --> FullAdder
+    ArrayMultiplier --> RippleCarryAdder
+    Divider --> RippleCarryAdder
+    Alu --> RippleCarryAdder
+    Alu --> ArrayMultiplier
+    Alu --> Divider
+    Alu --> AluResult
+    AluResult --> Flags
+    AluResult --> Trace
+    Trace --> TraceTick
+    Trace --> NarrationEntry
+    TraceTick --> TraceEvent
+    CalculatorViewModel --> Alu
+    CalculatorSessionViewModel --> CalculatorViewModel
+    CalculatorSessionViewModel --> PlaybackViewModel
+    SettingsViewModel --> CalculatorViewModel
+    SettingsViewModel --> PlaybackViewModel
+    CalculatorView --> CalculatorViewModel
+    CircuitView --> PlaybackViewModel
+    CircuitView --> Trace
+    SettingsPanel --> SettingsViewModel

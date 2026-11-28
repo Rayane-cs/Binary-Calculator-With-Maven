@@ -1,0 +1,12 @@
+flowchart LR
+    feature[Write the Gherkin scenario]
+    steps[Add step definitions]
+    red[Run the scenario\nRED]
+    testCommit[Commit test:]
+    implementation[Implement the smallest behavior]
+    green[Run the scenario\nGREEN]
+    refactor[Refactor without changing behavior]
+    refactorCommit[Commit refactor:]
+    feature --> steps --> red --> testCommit --> implementation --> green --> refactor --> refactorCommit
+    red -. fix step definitions or scenario .-> steps
+    green -. fix implementation .-> implementation

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="640.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">Use cases</text>
+<text x="640.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">The student controls input, arithmetic mode, settings, and trace playback.</text>
+<rect x="330" y="120" width="890" height="570" rx="24" fill="#EAF0FA" stroke="#CBD5E1" stroke-width="3"/>
+<text x="775" y="145.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="22" font-weight="700">Binary Calculator</text>
+<circle cx="125" cy="286" r="21" fill="none" stroke="#172B4D" stroke-width="4"/>
+<polyline points="125,307 125,390" fill="none" stroke="#172B4D" stroke-width="4"/>
+<polyline points="82,334 168,334" fill="none" stroke="#172B4D" stroke-width="4"/>
+<polyline points="125,390 90,438" fill="none" stroke="#172B4D" stroke-width="4"/>
+<polyline points="125,390 160,438" fill="none" stroke="#172B4D" stroke-width="4"/>
+<text x="125" y="465.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="700">Student</text>
+<polyline points="168,334 410,249.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="168,334 300,334 300,161 760,161 760,249.0 800,249.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="168,334 410,399.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="168,334 300,334 300,311 760,311 760,399.0 800,399.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="168,334 410,569.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="168,334 300,334 300,481 760,481 760,569.0 800,569.0" fill="none" stroke="#8A9AB0" stroke-width="2"/>
+<polyline points="575,293 575,355" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="575,355 568.5350915424192,342.58207108109 581.4649084575808,342.58207108109" fill="#138A8A"/>
+<polyline points="800,249 740,399" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="740,399 738.6093862085404,385.0692357250938 750.6144198316819,389.8712491743504" fill="#138A8A"/>
+<polyline points="575,443 575,525" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="575,525 568.5350915424192,512.58207108109 581.4649084575808,512.58207108109" fill="#138A8A"/>
+<ellipse cx="575.0" cy="249.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="575.0" y="249.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Enter two 16-bit words</text>
+<ellipse cx="965.0" cy="249.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="965.0" y="249.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Choose +, −, ×, ÷, or %</text>
+<ellipse cx="575.0" cy="399.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="575.0" y="399.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Compute and inspect result</text>
+<ellipse cx="965.0" cy="399.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="965.0" y="399.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Change signed / unsigned mode</text>
+<ellipse cx="575.0" cy="569.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="575.0" y="569.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Play, pause, step, restart</text>
+<ellipse cx="965.0" cy="569.0" rx="165.0" ry="44.0" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="965.0" y="569.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Adjust speed, theme, sound</text>
+</svg>

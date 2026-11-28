@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="900" viewBox="0 0 1420 900">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="710.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">Press Enter → ALU → trace → playback</text>
+<text x="710.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">A calculation creates one result trace; the circuit view only replays that trace.</text>
+<rect x="40" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="120.0" y="159.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">Student</text>
+<polyline points="120,193 120,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<rect x="275" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="355.0" y="149.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">Calculator</text>
+<text x="355.0" y="169.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">view + view-model</text>
+<polyline points="355,193 355,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<rect x="530" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="610.0" y="149.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">ALU + gate</text>
+<text x="610.0" y="169.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">engine</text>
+<polyline points="610,193 610,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<rect x="785" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="865.0" y="159.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">Trace</text>
+<polyline points="865,193 865,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<rect x="1030" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="1110.0" y="149.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">Playback</text>
+<text x="1110.0" y="169.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">view-model</text>
+<polyline points="1110,193 1110,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<rect x="1240" y="125" width="160" height="68" rx="14" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="1320.0" y="159.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="16" font-weight="400">CircuitView</text>
+<polyline points="1320,193 1320,800" fill="none" stroke="#9AA9BB" stroke-width="2"/>
+<polyline points="120,240 355,240" fill="none" stroke="#6658C7" stroke-width="3"/>
+<polygon points="355,240 342.58207108109,246.46490845758075 342.58207108109,233.53509154241925" fill="#6658C7"/>
+<text x="237.5" y="218.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Press Enter</text>
+<polyline points="355,312 610,312" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="610,312 597.58207108109,318.46490845758075 597.58207108109,305.53509154241925" fill="#138A8A"/>
+<text x="482.5" y="290.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">compute()</text>
+<polyline points="610,384 865,384" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="865,384 852.58207108109,390.46490845758075 852.58207108109,377.53509154241925" fill="#138A8A"/>
+<text x="737.5" y="362.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Append gate events</text>
+<polyline points="610,456 355,456" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="355,456 367.41792891891,449.53509154241925 367.41792891891,462.46490845758075" fill="#138A8A"/>
+<text x="482.5" y="434.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Return bits + flags</text>
+<polyline points="355,528 865,528" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="865,528 852.58207108109,534.4649084575808 852.58207108109,521.5350915424192" fill="#138A8A"/>
+<text x="610.0" y="506.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Return AluResult + Trace</text>
+<polyline points="355,600 1110,600" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1110,600 1097.58207108109,606.4649084575808 1097.58207108109,593.5350915424192" fill="#138A8A"/>
+<text x="732.5" y="578.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">load(trace)</text>
+<polyline points="1110,672 1320,672" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1320,672 1307.58207108109,678.4649084575808 1307.58207108109,665.5350915424192" fill="#138A8A"/>
+<text x="1215.0" y="650.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Current tick + narration</text>
+<polyline points="1320,744 120,744" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="120,744 132.41792891890998,737.5350915424192 132.41792891890998,750.4649084575808" fill="#138A8A"/>
+<text x="720.0" y="722.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="15" font-weight="400">Render lit wires + flags</text>
+<text x="710" y="850.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">Gate evaluations and narration are deterministic; playback does not invoke the ALU again.</text>
+</svg>

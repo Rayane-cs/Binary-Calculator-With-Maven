@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="640.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">Maven modules</text>
+<text x="640.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">The parent aggregates all modules; runtime dependencies flow from UI to core.</text>
+<rect x="420" y="130" width="440" height="105" rx="18" fill="#FFFFFF" stroke="#6658C7" stroke-width="3"/>
+<text x="640.0" y="170.625" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">Parent POM</text>
+<text x="640.0" y="194.375" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">Versions · plugin management · reactor</text>
+<rect x="90" y="380" width="320" height="125" rx="18" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="250.0" y="431.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">calculator-bdd</text>
+<text x="250.0" y="453.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Cucumber + JUnit Platform</text>
+<rect x="480" y="380" width="320" height="125" rx="18" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="640.0" y="431.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">calculator-ui</text>
+<text x="640.0" y="453.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">JavaFX views + view-models</text>
+<rect x="870" y="380" width="320" height="125" rx="18" fill="#FFFFFF" stroke="#138A8A" stroke-width="3"/>
+<text x="1030.0" y="431.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">calculator-core</text>
+<text x="1030.0" y="453.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="18" font-weight="400">Pure Java ALU + gates + trace</text>
+<polyline points="640,235 250,380" fill="none" stroke="#6658C7" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="640,235 640,380" fill="none" stroke="#6658C7" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="640,235 1030,380" fill="none" stroke="#6658C7" stroke-width="2" stroke-dasharray="8 7"/>
+<polyline points="410,442 480,442" fill="none" stroke="#2F6FED" stroke-width="4"/>
+<polygon points="480,442 467.58207108109,448.46490845758075 467.58207108109,435.53509154241925" fill="#2F6FED"/>
+<text x="445" y="352.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="14" font-weight="400">test scope</text>
+<polyline points="800,442 870,442" fill="none" stroke="#138A8A" stroke-width="4"/>
+<polygon points="870,442 857.58207108109,448.46490845758075 857.58207108109,435.53509154241925" fill="#138A8A"/>
+<text x="835" y="352.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="14" font-weight="400">compile scope</text>
+<rect x="260" y="570" width="760" height="70" rx="16" fill="#FFF7E8" stroke="#C86417" stroke-width="3"/>
+<text x="640.0" y="605.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">No reverse edge: calculator-core contains no JavaFX code.</text>
+</svg>

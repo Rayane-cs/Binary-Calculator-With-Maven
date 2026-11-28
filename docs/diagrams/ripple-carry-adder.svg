@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="650" viewBox="0 0 1510 650">
+<rect width="100%" height="100%" fill="#F4F7FB"/>
+<text x="755.0" y="38.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="30" font-weight="700">Ripple-carry adder</text>
+<text x="755.0" y="76.0" text-anchor="middle" dominant-baseline="middle" fill="#50627A" font-family="Arial, sans-serif" font-size="16" font-weight="400">Each stage waits for the previous carry. The calculator chains this full-adder stage 16 times.</text>
+<text x="70" y="330.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="15" font-weight="400">C0 = 0</text>
+<polyline points="230,215 230,260" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="230,260 223.53509154241925,247.58207108109002 236.46490845758075,247.58207108109002" fill="#2F6FED"/>
+<polyline points="230,505 230,460" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="230,460 236.46490845758075,472.41792891891 223.53509154241925,472.41792891891" fill="#2F6FED"/>
+<text x="230" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">A0</text>
+<text x="230" y="525.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">B0</text>
+<rect x="130" y="260" width="200" height="200" rx="20" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="230.0" y="336.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">FULL</text>
+<text x="230.0" y="360.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">ADDER</text>
+<text x="230.0" y="383.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">bit 0</text>
+<polyline points="230,460 230,580" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="230,580 223.53509154241925,567.58207108109 236.46490845758075,567.58207108109" fill="#138A8A"/>
+<text x="230" y="606.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="17" font-weight="700">S0</text>
+<polyline points="330,360 435,360" fill="none" stroke="#C86417" stroke-width="4"/>
+<polygon points="435,360 422.58207108109,366.46490845758075 422.58207108109,353.53509154241925" fill="#C86417"/>
+<text x="382.5" y="330.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="15" font-weight="400">C1</text>
+<polyline points="540,215 540,260" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="540,260 533.5350915424192,247.58207108109002 546.4649084575808,247.58207108109002" fill="#2F6FED"/>
+<polyline points="540,505 540,460" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="540,460 546.4649084575808,472.41792891891 533.5350915424192,472.41792891891" fill="#2F6FED"/>
+<text x="540" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">A1</text>
+<text x="540" y="525.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">B1</text>
+<rect x="440" y="260" width="200" height="200" rx="20" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="540.0" y="336.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">FULL</text>
+<text x="540.0" y="360.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">ADDER</text>
+<text x="540.0" y="383.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">bit 1</text>
+<polyline points="540,460 540,580" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="540,580 533.5350915424192,567.58207108109 546.4649084575808,567.58207108109" fill="#138A8A"/>
+<text x="540" y="606.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="17" font-weight="700">S1</text>
+<polyline points="640,360 745,360" fill="none" stroke="#C86417" stroke-width="4"/>
+<polygon points="745,360 732.58207108109,366.46490845758075 732.58207108109,353.53509154241925" fill="#C86417"/>
+<text x="692.5" y="330.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="15" font-weight="400">C2</text>
+<polyline points="850,215 850,260" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="850,260 843.5350915424192,247.58207108109002 856.4649084575808,247.58207108109002" fill="#2F6FED"/>
+<polyline points="850,505 850,460" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="850,460 856.4649084575808,472.41792891891 843.5350915424192,472.41792891891" fill="#2F6FED"/>
+<text x="850" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">A2</text>
+<text x="850" y="525.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">B2</text>
+<rect x="750" y="260" width="200" height="200" rx="20" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="850.0" y="336.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">FULL</text>
+<text x="850.0" y="360.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">ADDER</text>
+<text x="850.0" y="383.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">bit 2</text>
+<polyline points="850,460 850,580" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="850,580 843.5350915424192,567.58207108109 856.4649084575808,567.58207108109" fill="#138A8A"/>
+<text x="850" y="606.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="17" font-weight="700">S2</text>
+<polyline points="950,360 1055,360" fill="none" stroke="#C86417" stroke-width="4"/>
+<polygon points="1055,360 1042.58207108109,366.46490845758075 1042.58207108109,353.53509154241925" fill="#C86417"/>
+<text x="1002.5" y="330.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="15" font-weight="400">C3</text>
+<polyline points="1160,215 1160,260" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="1160,260 1153.5350915424192,247.58207108109002 1166.4649084575808,247.58207108109002" fill="#2F6FED"/>
+<polyline points="1160,505 1160,460" fill="none" stroke="#2F6FED" stroke-width="3"/>
+<polygon points="1160,460 1166.4649084575808,472.41792891891 1153.5350915424192,472.41792891891" fill="#2F6FED"/>
+<text x="1160" y="200.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">A3</text>
+<text x="1160" y="525.0" text-anchor="middle" dominant-baseline="middle" fill="#2F6FED" font-family="Arial, sans-serif" font-size="17" font-weight="700">B3</text>
+<rect x="1060" y="260" width="200" height="200" rx="20" fill="#FFFFFF" stroke="#2F6FED" stroke-width="3"/>
+<text x="1160.0" y="336.25" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">FULL</text>
+<text x="1160.0" y="360.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">ADDER</text>
+<text x="1160.0" y="383.75" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="19" font-weight="400">bit 3</text>
+<polyline points="1160,460 1160,580" fill="none" stroke="#138A8A" stroke-width="3"/>
+<polygon points="1160,580 1153.5350915424192,567.58207108109 1166.4649084575808,567.58207108109" fill="#138A8A"/>
+<text x="1160" y="606.0" text-anchor="middle" dominant-baseline="middle" fill="#138A8A" font-family="Arial, sans-serif" font-size="17" font-weight="700">S3</text>
+<polyline points="1260,360 1370,360" fill="none" stroke="#C86417" stroke-width="4"/>
+<polygon points="1370,360 1357.58207108109,366.46490845758075 1357.58207108109,353.53509154241925" fill="#C86417"/>
+<text x="1390" y="335.0" text-anchor="middle" dominant-baseline="middle" fill="#C86417" font-family="Arial, sans-serif" font-size="17" font-weight="700">C4</text>
+<rect x="435" y="90" width="650" height="62" rx="14" fill="#FFF7E8" stroke="#C86417" stroke-width="3"/>
+<text x="760.0" y="121.0" text-anchor="middle" dominant-baseline="middle" fill="#172B4D" font-family="Arial, sans-serif" font-size="17" font-weight="400">Shown: four adjacent columns · Actual word: bits 0 through 15</text>
+</svg>

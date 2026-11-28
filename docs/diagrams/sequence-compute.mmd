@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor User
+    participant View as CalculatorView
+    participant VM as CalculatorViewModel
+    participant ALU as Alu
+    participant Gates as Gate engine
+    participant Trace as Trace
+    participant Playback as PlaybackViewModel
+    participant Circuit as CircuitView
+    User->>View: Press Enter
+    View->>VM: compute()
+    VM->>ALU: execute(A, B, operation, mode)
+    ALU->>Gates: evaluate gate stages
+    Gates-->>Trace: append events and narration
+    Gates-->>ALU: result bits and flags
+    ALU-->>VM: AluResult with Trace
+    VM->>Playback: load(trace)
+    Playback-->>Circuit: current tick and narration
+    Circuit-->>User: draw lit wires and flags
