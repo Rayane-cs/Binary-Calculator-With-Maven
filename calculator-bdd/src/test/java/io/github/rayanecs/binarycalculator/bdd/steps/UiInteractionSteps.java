@@ -10,6 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.github.rayanecs.binarycalculator.core.trace.Trace;
 import io.github.rayanecs.binarycalculator.core.trace.TraceTick;
+import io.github.rayanecs.binarycalculator.core.alu.Mode;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel.Operand;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.PlaybackViewModel;
@@ -54,9 +55,35 @@ public class UiInteractionSteps {
         calculator.setOperator(operator);
     }
 
+    @Given("the interaction mode is {string}")
+    public void theInteractionModeIs(String mode) {
+        calculator.setMode(Mode.valueOf(mode));
+    }
+
     @Then("the result text is {string}")
     public void theResultTextIs(String expected) {
         assertEquals(expected, calculator.resultText());
+    }
+
+    @Then("the main display result bits are {string}")
+    public void theMainDisplayResultBitsAre(String expected) {
+        assertEquals(expected, calculator.resultBits());
+    }
+
+    @Then("the main display carry cell is {string}")
+    public void theMainDisplayCarryCellIs(String expected) {
+        assertEquals(expected, calculator.carryCellText());
+    }
+
+    @Then("the main display fractional cells are {string}")
+    public void theMainDisplayFractionalCellsAre(String expected) {
+        assertEquals(expected, calculator.fractionalBits());
+    }
+
+    @Then("the main display decimal equivalents are {string} and {string}")
+    public void theMainDisplayDecimalEquivalentsAre(String decimalA, String decimalB) {
+        assertEquals(decimalA, Integer.toString(calculator.decimalA()));
+        assertEquals(decimalB, Integer.toString(calculator.decimalB()));
     }
 
     @When("I copy the result")

@@ -48,3 +48,19 @@ Feature: Headless calculator interaction
     When I start playback
     And I restart playback
     Then playback is stopped at tick 0
+
+  Scenario Outline: Main display separates result, carry, and fractional cells
+    Given the calculator interaction model is initialized
+    And the interaction inputs are A "<a>" and B "<b>"
+    And the interaction mode is "<mode>"
+    And the interaction operator is "<operator>"
+    When I press calculator key "Enter"
+    Then the main display result bits are "<bits>"
+    And the main display carry cell is "<carry>"
+    And the main display fractional cells are "<fraction>"
+    And the main display decimal equivalents are "<decimalA>" and "<decimalB>"
+
+    Examples:
+      | a                | b                | mode     | operator | bits | carry | fraction | decimalA | decimalB |
+      | 1111111111111111 | 0000000000000001 | UNSIGNED | +        | 0    | 1     |          | 65535    | 1        |
+      | 111011           | 101              | SIGNED   | /        | 1011 |       | 11       | 59       | 5        |
