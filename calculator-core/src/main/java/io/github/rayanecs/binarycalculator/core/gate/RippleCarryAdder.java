@@ -49,9 +49,6 @@ public final class RippleCarryAdder {
                     bBit,
                     carryInBit,
                     position,
-                    "a[" + position + "]",
-                    "b[" + position + "]",
-                    "carry[" + position + "]",
                     position + 1,
                     events);
             sumBits[position] = cell.sum();

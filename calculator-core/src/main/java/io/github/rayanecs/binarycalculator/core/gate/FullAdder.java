@@ -21,12 +21,12 @@ public final class FullAdder {
             boolean b,
             boolean carryIn,
             int position,
-            String aWireId,
-            String bWireId,
-            String carryInWireId,
             int tick,
             List<TraceEvent> events) {
         String prefix = "fa[" + position + "]";
+        String aWireId = "a[" + position + "]";
+        String bWireId = "b[" + position + "]";
+        String carryInWireId = "carry[" + position + "]";
         String propagateWireId = prefix + ".propagate";
         String generateWireId = prefix + ".generate";
         String sumWireId = "sum[" + position + "]";
