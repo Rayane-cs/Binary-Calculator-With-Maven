@@ -5,7 +5,9 @@ supports gate-based 16-bit addition, two's-complement subtraction, hardware arra
 multiplication, and shift-and-subtract division with modulo in signed and unsigned modes.
 Results include carry, overflow, zero, and negative flags; division returns two truncated
 fractional bits and the integer remainder. Arithmetic results include a deterministic trace
-and narration. The circuit visualization is planned for a later step.
+and narration. Calculator input, settings, and playback state live in scene-graph-free view
+models, with clipboard access behind an interface. The circuit visualization is planned for a
+later step.
 
 ## Prerequisites
 

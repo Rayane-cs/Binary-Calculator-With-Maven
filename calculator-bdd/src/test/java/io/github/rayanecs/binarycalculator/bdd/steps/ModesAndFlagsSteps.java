@@ -68,7 +68,7 @@ public class ModesAndFlagsSteps {
         assertEquals(expected, calculator.resultText());
     }
 
-    @Then("flag {word} is {word}")
+    @Then("the mode flag {word} is {word}")
     public void flagIs(String flag, String expected) {
         boolean value = switch (flag.toUpperCase(Locale.ROOT)) {
             case "C" -> calculator.flags().carry();

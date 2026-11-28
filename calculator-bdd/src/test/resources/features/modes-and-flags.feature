@@ -26,9 +26,9 @@ Feature: Number modes and arithmetic flags
     And the mode operator is "+"
     When I press Enter in the mode calculator
     Then the mode result is "1000000000000000"
-    And flag V is true
-    And flag N is true
-    And flag Z is false
+    And the mode flag V is true
+    And the mode flag N is true
+    And the mode flag Z is false
 
   Scenario: Division by zero leaves an error without a result or trace
     Given a mode calculator is initialized in UNSIGNED mode
