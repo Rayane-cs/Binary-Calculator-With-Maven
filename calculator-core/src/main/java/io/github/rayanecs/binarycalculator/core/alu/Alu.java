@@ -19,7 +19,7 @@ public final class Alu {
         }
 
         RippleCarryAdder.Result sum = RippleCarryAdder.add(a, b, false);
-        return new AluResult(sum.word(), sum.carryOut(), flagsFor(sum, mode));
+        return new AluResult(sum.word(), sum.carryOut(), flagsFor(sum, mode), sum.trace());
     }
 
     private static Flags flagsFor(RippleCarryAdder.Result sum, Mode mode) {

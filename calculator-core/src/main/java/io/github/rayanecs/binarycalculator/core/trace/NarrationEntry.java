@@ -1,0 +1,25 @@
+package io.github.rayanecs.binarycalculator.core.trace;
+
+import java.util.Objects;
+
+/** One plain-English explanation associated with an animation tick. */
+public record NarrationEntry(int tick, Phase phase, String text) {
+    /** Creates a narration entry for the specified trace phase. */
+    public NarrationEntry {
+        if (tick < 0) {
+            throw new IllegalArgumentException("A narration tick cannot be negative.");
+        }
+        Objects.requireNonNull(phase, "phase");
+        Objects.requireNonNull(text, "text");
+    }
+
+    /** Phases emitted by the current addition trace. */
+    public enum Phase {
+        /** The operand and carry-in signals are loaded. */
+        LOAD,
+        /** One full-adder column is evaluated. */
+        ADD,
+        /** The 16-bit result and final carry are available. */
+        RESULT
+    }
+}

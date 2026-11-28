@@ -2,8 +2,8 @@
 
 A JavaFX desktop calculator project organized as a Maven multi-module build. Its core currently
 supports gate-based 16-bit addition in signed and unsigned modes, including carry, overflow,
-zero, and negative flags. Other arithmetic operations and the circuit visualization are planned
-for later steps.
+zero, and negative flags. Addition results include a deterministic per-gate trace and narration.
+Other arithmetic operations and the circuit visualization are planned for later steps.
 
 ## Prerequisites
 

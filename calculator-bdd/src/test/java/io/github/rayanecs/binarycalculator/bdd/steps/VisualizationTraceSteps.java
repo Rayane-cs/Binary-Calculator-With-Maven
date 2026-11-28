@@ -41,7 +41,6 @@ public class VisualizationTraceSteps {
     @Then("the traced result is {string}")
     public void theTracedResultIs(String expected) {
         assertEquals(expected, result.result().toBinaryString());
-        assertTrue(result.trace() != null);
     }
 
     @Then("the trace contains events for all {int} full adders")
@@ -64,6 +63,7 @@ public class VisualizationTraceSteps {
                 .findFirst()
                 .orElseThrow();
         assertEquals(33, inputTick.events().size());
+        assertEquals(33, events().filter(event -> event.gateType() == TraceEvent.GateType.INPUT).count());
         assertTrue(inputTick.events().stream().allMatch(event -> event.gateType() == TraceEvent.GateType.INPUT));
     }
 

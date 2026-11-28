@@ -1,5 +1,9 @@
 package io.github.rayanecs.binarycalculator.core.gate;
 
+import io.github.rayanecs.binarycalculator.core.trace.TraceEvent;
+import java.util.List;
+import java.util.Objects;
+
 /** A primitive Boolean logic gate. */
 public enum Gate {
     /** Two-input conjunction. */
@@ -32,5 +36,21 @@ public enum Gate {
             case XOR -> inputs[0] ^ inputs[1];
             case NOT -> !inputs[0];
         };
+    }
+
+    /** Evaluates this gate and records its input and output wires in a trace event. */
+    public TraceEvent evaluateAndTrace(
+            String id, List<String> inputWireIds, String outputWireId, int tick, boolean... inputs) {
+        Objects.requireNonNull(inputWireIds, "inputWireIds");
+        if (inputWireIds.size() != inputCount) {
+            throw new IllegalArgumentException(name() + " requires one wire id per input signal.");
+        }
+        return new TraceEvent(
+                id,
+                TraceEvent.GateType.valueOf(name()),
+                inputWireIds,
+                outputWireId,
+                evaluate(inputs),
+                tick);
     }
 }
