@@ -10,7 +10,7 @@ import io.cucumber.java.en.When;
 /** Checks the public defaults used to create the JavaFX desktop window. */
 public class DesktopShellSteps {
     private static final String APPLICATION_CLASS =
-            "io.github.rayanecs.binarycalculator.ui.BinaryCalculatorApplication";
+            "io.github.rayanecs.binarycalculator.ui.WindowDefaults";
 
     private Class<?> applicationClass;
 
@@ -41,7 +41,7 @@ public class DesktopShellSteps {
 
     @Then("the window is resizable")
     public void theWindowIsResizable() throws ReflectiveOperationException {
-        assertEquals(true, staticField("WINDOW_RESIZABLE"));
+        assertTrue((Boolean) staticField("WINDOW_RESIZABLE"));
     }
 
     private Object staticField(String name) throws ReflectiveOperationException {
