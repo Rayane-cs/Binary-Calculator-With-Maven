@@ -51,7 +51,7 @@ public final class SettingsViewModel {
 
     /** Switches sound effects on or off. */
     public void toggleSound() {
-        soundEnabled = !soundEnabled;
+        setSoundEnabled(!soundEnabled);
     }
 
     /** Returns the number interpretation selected in the calculator. */
