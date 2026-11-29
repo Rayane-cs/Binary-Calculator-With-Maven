@@ -30,6 +30,11 @@ immutable result and trace. `calculator-ui` displays the inputs and replays that
 circuit view; the UI does not recalculate the answer. The Cucumber scenarios in
 `calculator-bdd` exercise the view-models and arithmetic through the same module APIs.
 
+### Learn how it works
+
+For a beginner-friendly, code-by-code walkthrough of BDD using addition, read
+[BDD_EXPLAINED.md](BDD_EXPLAINED.md).
+
 ## Screenshots
 
 There are no genuine application screenshots in this checkout yet. Add captures of the
