@@ -23,7 +23,6 @@ import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.AccessibleRole;
-import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
@@ -92,9 +91,6 @@ public final class CircuitView extends BorderPane {
         calculator.operatorProperty().addListener((observable, previous, current) -> drawCircuit());
         settings.themeProperty().addListener((observable, previous, current) -> {
             drawCircuit();
-            if (getScene() != null) {
-                applyTheme(getScene());
-            }
         });
         clock = new Timeline(new KeyFrame(Duration.millis(BASE_TICK_MILLIS), event -> playback.advance()));
         clock.setCycleCount(Animation.INDEFINITE);
@@ -125,15 +121,6 @@ public final class CircuitView extends BorderPane {
                 calculator.operatorProperty(), calculator.aBitsProperty(), calculator.bBitsProperty(),
                 calculator.resultTextProperty(), calculator.flagsProperty(), calculator.modeProperty(),
                 playback.currentTickProperty(), playback.traceProperty(), playback.currentNarrationProperty()));
-    }
-
-    /** Loads shared and circuit-specific stylesheets for the selected theme. */
-    public void applyTheme(Scene scene) {
-        scene.getStylesheets().setAll(
-                getClass().getResource("calculator.css").toExternalForm(),
-                getClass().getResource("circuit.css").toExternalForm(),
-                getClass().getResource(settings.theme() == Theme.LIGHT ? "light.css" : "dark.css")
-                        .toExternalForm());
     }
 
     /** Focuses the return control when the circuit screen opens. */

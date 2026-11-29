@@ -6,7 +6,6 @@ import io.github.rayanecs.binarycalculator.core.alu.Mode;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel.Operand;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel;
-import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel.Theme;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -26,7 +25,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.Scene;
 import javafx.css.PseudoClass;
 
 /** Presents calculator input and result cells using the headless view-models. */
@@ -60,15 +58,6 @@ public final class CalculatorView extends BorderPane {
         content.getStyleClass().add("workspace-scroll");
         setCenter(content);
         setBottom(createActions());
-        bindTheme();
-    }
-
-    /** Loads the two CSS layers used by the selected theme. */
-    public void applyTheme(Scene scene) {
-        scene.getStylesheets().setAll(
-                getClass().getResource("calculator.css").toExternalForm(),
-                getClass().getResource(settings.theme() == Theme.LIGHT ? "light.css" : "dark.css")
-                        .toExternalForm());
     }
 
     private Node createHeader() {
@@ -357,14 +346,6 @@ public final class CalculatorView extends BorderPane {
     private StringBinding operatorSymbolProperty() {
         return Bindings.createStringBinding(
                 () -> operatorSymbol(calculator.operatorProperty().get()), calculator.operatorProperty());
-    }
-
-    private void bindTheme() {
-        settings.themeProperty().addListener((observable, previous, current) -> {
-            if (getScene() != null) {
-                applyTheme(getScene());
-            }
-        });
     }
 
     /** Focuses the first operand cell in the keyboard traversal order. */

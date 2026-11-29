@@ -4,6 +4,7 @@ import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorSessionViewMod
 import io.github.rayanecs.binarycalculator.ui.viewmodel.CalculatorViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.PlaybackViewModel;
 import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel;
+import io.github.rayanecs.binarycalculator.ui.viewmodel.SettingsViewModel.Theme;
 import java.util.Objects;
 import javafx.animation.FadeTransition;
 import javafx.application.Platform;
@@ -33,6 +34,11 @@ public final class CalculatorShellView extends StackPane {
         calculatorView = new CalculatorView(calculator, settings, session::compute, this::openSettings);
         circuitView = new CircuitView(calculator, playback, settings, session, this::openSettings);
         session.screenProperty().addListener((observable, previous, current) -> show(current));
+        settings.themeProperty().addListener((observable, previous, current) -> {
+            if (getScene() != null) {
+                applyTheme(getScene());
+            }
+        });
         sceneProperty().addListener((observable, previous, current) -> {
             if (current != null) {
                 Platform.runLater(this::focusCurrentScreen);
@@ -42,13 +48,13 @@ public final class CalculatorShellView extends StackPane {
         show(session.screen());
     }
 
-    /** Applies the stylesheet for the currently visible screen. */
+    /** Applies the shared stylesheets and selected theme to the scene. */
     public void applyTheme(Scene scene) {
-        if (session.screen() == CalculatorSessionViewModel.Screen.CIRCUIT) {
-            circuitView.applyTheme(scene);
-        } else {
-            calculatorView.applyTheme(scene);
-        }
+        scene.getStylesheets().setAll(
+                getClass().getResource("calculator.css").toExternalForm(),
+                getClass().getResource("circuit.css").toExternalForm(),
+                getClass().getResource(settings.theme() == Theme.LIGHT ? "light.css" : "dark.css")
+                        .toExternalForm());
     }
 
     private void show(CalculatorSessionViewModel.Screen screen) {
@@ -62,9 +68,6 @@ public final class CalculatorShellView extends StackPane {
         boolean animate = getScene() != null && getScene().getWindow() != null;
         next.setOpacity(animate ? 0 : 1);
         getChildren().setAll(next);
-        if (getScene() != null) {
-            applyTheme(getScene());
-        }
         if (animate) {
             transition = new FadeTransition(Duration.millis(180), next);
             transition.setFromValue(0);
